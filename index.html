@@ -1,142 +1,240 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SIA-Net — I.E. N.° 86002 «Jorge Basadre Grohmann»</title>
-<style>
-:root{--side:#0f172a;--azul:#1e3a8a;--azul2:#2749b5;--bg:#f8fafc;--bd:#e2e8f0;--tx:#0f172a;--mu:#64748b;--ok:#166534;--okb:#dcfce7;--wa:#854d0e;--wab:#fef9c3;--ba:#991b1b;--bab:#fee2e2;--r:10px;--sp:16px;--sh:0 1px 3px rgba(15,23,42,.08),0 1px 2px rgba(15,23,42,.05)}
-*{box-sizing:border-box}[hidden]{display:none!important}
-html,body{margin:0;overflow-x:hidden}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.45}
-h1,h2,h3{margin:0}
-.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:99}
-:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
-.btn{font:inherit;font-weight:600;border:1px solid var(--azul);background:var(--azul);color:#fff;padding:9px 14px;border-radius:8px;cursor:pointer;transition:background .15s}
-.btn:hover{background:var(--azul2)}.btn.sec{background:#fff;color:var(--azul)}.btn.sec:hover{background:#eff6ff}
-.btn.bad{background:#b91c1c;border-color:#b91c1c}.btn.sm{padding:5px 10px;font-size:.85rem}
-.btn:disabled{opacity:.45;cursor:not-allowed}.btn:active:not(:disabled){transform:translateY(1px)}
-input,select,textarea{font:inherit;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:var(--tx);max-width:100%}
-input:disabled,select:disabled{background:#f1f5f9;cursor:not-allowed}
-.inv{border-color:#dc2626!important;background:#fef2f2}
-.campo{display:flex;flex-direction:column;gap:4px;min-width:130px}.campo label{font-size:.8rem;font-weight:600;color:var(--mu)}
-.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.78rem;font-weight:700}
-.b-ok{background:var(--okb);color:var(--ok)}.b-warn{background:var(--wab);color:var(--wa)}.b-bad{background:var(--bab);color:var(--ba)}.b-azul{background:#dbeafe;color:var(--azul)}
-.card{background:#fff;border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh);padding:var(--sp)}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-/* Login */
-#login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
-.vis{position:relative;overflow:hidden;color:#fff;display:flex;align-items:flex-end;padding:48px;background:linear-gradient(135deg,#1e3a8a,#0f172a)}
-.vis::before{content:"";position:absolute;inset:-20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%231e3a8a'/%3E%3Cpath d='M30 280V150l85-55 85 55v130zM220 280V120l75-45 75 45v160z' fill='%23475569'/%3E%3C/svg%3E") center/cover,linear-gradient(135deg,#1e3a8a,#0f172a);filter:blur(6px)}
-.vis::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,.35),rgba(15,23,42,.85))}
-.vis>div{position:relative;z-index:1;max-width:420px}.vis h2{font-size:1.8rem;margin-bottom:8px}
-.lf{display:flex;align-items:center;justify-content:center;padding:32px}
-.lf form{width:100%;max-width:400px;display:flex;flex-direction:column;gap:14px}
-.marca{font-size:1.9rem;font-weight:800;color:var(--azul)}
-.aviso{background:var(--wab);color:var(--wa);padding:10px 12px;border-radius:8px;font-size:.88rem}
-.err{color:var(--ba);font-size:.88rem;min-height:1.2em}
-/* App */
-#app{display:flex;height:100vh;height:100dvh;overflow:hidden}#app.entra{animation:ent .4s ease}
-@keyframes ent{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-#side{width:260px;background:var(--side);color:#e2e8f0;display:flex;flex-direction:column;padding:16px;height:100%;flex:none;transition:transform .25s}
-.logo{font-size:1.4rem;font-weight:800;color:#fff;padding:4px 8px 16px}.logo span{color:#60a5fa}
-#nav{display:flex;flex-direction:column;gap:4px;flex:1;overflow:auto}
-.nav{display:flex;gap:10px;align-items:center;background:none;border:0;color:#cbd5e1;font:inherit;padding:10px 12px;border-radius:8px;cursor:pointer;text-align:left}
-.nav:hover{background:#1e293b;color:#fff}.nav[aria-current=page]{background:var(--azul);color:#fff;font-weight:700}
-.nav svg,.ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.usr{border-top:1px solid #1e293b;padding-top:12px;display:flex;flex-direction:column;gap:8px;font-size:.9rem}
-.col{flex:1;min-width:0;display:flex;flex-direction:column;height:100%;overflow-y:auto}
-.top{display:flex;align-items:center;gap:12px;padding:12px 24px;background:#fff;border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5;flex-wrap:wrap}
-.top h1{font-size:1.2rem;flex:1;min-width:120px;color:var(--azul)}
-#menuBtn{display:none}
-.bell{position:relative}.bell .n{position:absolute;top:-6px;right:-6px;background:#dc2626;color:#fff;border-radius:99px;font-size:.7rem;padding:1px 6px}
-#panelC{position:fixed;right:16px;top:60px;width:min(360px,calc(100vw - 32px));max-height:70vh;overflow:auto;z-index:20}
-#main{padding:24px;outline:0}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--sp);margin-bottom:var(--sp)}
-.stat b{display:block;font-size:2rem;color:var(--azul)}.stat span{color:var(--mu);font-size:.9rem}
-.fil{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:var(--sp)}
-.tw{overflow:auto;max-height:max(260px,calc(100dvh - 340px));border:1px solid var(--bd);border-radius:var(--r);background:#fff;box-shadow:var(--sh)}
-table{border-collapse:collapse;width:100%;min-width:640px}
-th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--bd);font-size:.9rem}
-th{background:#f1f5f9;color:#334155;position:sticky;top:0}tbody tr:hover{background:#f8fafc}
-.pg{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:12px}
-.vacio{padding:32px;text-align:center;color:var(--mu)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--sp)}
-.card h3{font-size:1rem;margin-bottom:4px}.card small{color:var(--mu)}.card p{margin:8px 0 0;white-space:pre-wrap}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
-.modal{background:#fff;border-radius:12px;width:min(520px,100%);max-height:90vh;overflow:auto;padding:20px}
-.mh{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}
-dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:0}dt{color:var(--mu)}dd{margin:0;font-weight:600}
-#toasts{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:99}
-.toast{padding:10px 14px;border-radius:8px;color:#fff;background:#166534;box-shadow:var(--sh);animation:ent .25s}.toast.error{background:#b91c1c}.toast.info{background:var(--azul)}
-#ov{display:none}
-@media(max-width:900px){#login{grid-template-columns:1fr}.vis{min-height:220px;padding:24px}
-#side{position:fixed;left:0;top:0;z-index:30;transform:translateX(-100%)}#side.open{transform:none}
-#ov.show{display:block;position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:25}
-#menuBtn{display:inline-block}.top{padding:10px 14px}#main{padding:14px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.simb{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.marca{display:flex;align-items:center;gap:10px}.vis .simb{width:48px;height:48px;margin-bottom:10px}
-.logo{display:flex;align-items:center;gap:10px;padding-bottom:16px}.logo svg{color:#60a5fa;width:30px;height:30px}.logo small{display:block;font-size:.68rem;font-weight:500;color:#94a3b8;letter-spacing:.02em}
-.pie{font-size:.75rem;color:var(--mu);text-align:center;padding:14px 16px;margin:0}.pie .btn{margin-top:6px}
-.sobre p{margin:0 0 10px}
-.logo-img{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:8px;padding:3px;flex:none}.vis .logo-img{width:56px;height:56px;margin-bottom:10px}.logo .logo-img{width:32px;height:32px}
-
-.attendance{display:flex;gap:6px;flex-wrap:wrap}.attendance button{background:#fff;border:2px solid #cbd5e1;border-radius:8px;padding:7px 10px;font:inherit;cursor:pointer}.attendance button[aria-pressed=true]{font-weight:800;box-shadow:0 0 0 2px #0f172a}.attendance .present{color:#166534;border-color:#86efac}.attendance .late{color:#854d0e;border-color:#fde047}.attendance .absent{color:#991b1b;border-color:#fca5a5}.attendance .present[aria-pressed=true]{background:#dcfce7}.attendance .late[aria-pressed=true]{background:#fef9c3}.attendance .absent[aria-pressed=true]{background:#fee2e2}
-.schedule{table-layout:fixed;min-width:760px}.schedule th{background:#fef08a;color:#0f172a;text-align:center}.schedule td{text-align:center;font-weight:600;height:62px;border:1px solid #cbd5e1;white-space:normal}.schedule .break{background:#f1f5f9;letter-spacing:.12em}.schedule td:first-child{background:#f8fafc;font-size:.8rem;width:110px}.schedule-wrap{max-height:none;margin-bottom:20px}.report{margin-top:16px}.report table{min-width:1000px}.report td{vertical-align:top}.report textarea{min-width:190px;width:100%;font-size:.8rem}.report select{min-width:62px}.report .area{font-weight:700;background:#f1f5f9;width:155px}.report .competence{min-width:270px}.report-head{text-align:center;margin:18px 0}.report-meta{display:flex;gap:12px;flex-wrap:wrap;padding:14px;background:#eff6ff;border-radius:8px}.level{font-weight:800;min-width:38px;text-align:center}.level-AD,.level-A{background:#dcfce7;color:#166534}.level-B{background:#fef9c3;color:#854d0e}.level-C{background:#fee2e2;color:#991b1b}.legend{color:var(--mu);font-size:.85rem;margin:12px 0}.child-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.child-tabs [aria-pressed=true]{background:var(--azul);color:#fff}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIA-Net — I.E. N.° 86002 «Jorge Basadre Grohmann»</title>
+  <!-- Bootstrap 5.3.8 & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#main">Saltar al contenido</a>
+<a class="skip-link" href="#main">Saltar al contenido principal</a>
 
-<section id="login" aria-label="Ingreso">
-  <div class="vis"><div><svg class="simb" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5c4-1 7 0 10 2 3-2 6-3 10-2v13c-4-1-7 0-10 2-3-2-6-3-10-2z"/><path d="M12 7v13"/></svg><p style="margin:0;letter-spacing:.08em;font-size:.85rem">INSTITUCIÓN EDUCATIVA</p><h2>I.E. N.° 86002 “Jorge Basadre Grohmann”</h2><p>Nicrupampa · Independencia · Huaraz · Áncash</p><p style="opacity:.85">Matrícula, asistencia, calificaciones y comunicados de Secundaria en un solo lugar.</p></div></div>
-  <div class="lf">
-    <form id="fLogin" novalidate>
-      <div class="marca"><svg class="simb" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5c4-1 7 0 10 2 3-2 6-3 10-2v13c-4-1-7 0-10 2-3-2-6-3-10-2z"/><path d="M12 7v13"/></svg>SIA-Net</div>
-      <p style="margin:0;color:var(--mu)"><strong>Sistema de Información Académica</strong><br>I.E. N.° 86002 “Jorge Basadre Grohmann” · Secundaria</p>
-      <div class="campo"><label for="rolSel">Rol de ingreso (obligatorio)</label>
-        <select id="rolSel" required aria-describedby="rolErr"><option value="">Selecciona un rol…</option><option>ADMINISTRATIVO</option><option>DOCENTE</option><option>APODERADO</option></select></div>
-      <div class="err" id="rolErr"></div>
-      <button class="btn" type="submit">Ingresar a la demostración</button>
-      <div class="aviso" role="note">Demostración académica con datos ficticios. Los cambios se conservan hasta recargar la página</div>
-      <button class="btn sec sobre" type="button">Sobre la institución</button>
-      <p class="pie">Prototipo académico · Datos ficticios · Sin conexión a los sistemas oficiales de la institución. No es una plataforma oficial ni cuenta con autorización institucional.</p>
-    </form>
+<!-- =========================================================
+     PANTALLA DE INICIO DE SESIÓN (BOOTSTRAP 5.3.8)
+     ========================================================= -->
+<section id="login" class="login-wrapper" aria-label="Ingreso al sistema">
+  <div class="container-fluid p-0">
+    <div class="row g-0 min-vh-100">
+      <!-- Panel Institucional Izquierdo -->
+      <div class="col-lg-6 login-hero d-flex flex-column justify-content-between p-4 p-lg-5 text-white">
+        <div class="hero-content">
+          <span class="badge bg-primary-subtle text-primary-emphasis px-3 py-2 rounded-pill fw-semibold mb-3">
+            <i class="bi bi-shield-check me-1"></i> Plataforma Académica Secundaria
+          </span>
+        </div>
+
+        <div class="hero-content my-auto py-4">
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <div class="logo-box shadow">
+              <img class="logo-web" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQs0nvgKzHVLsqVtUKJb37McKGwcChzAIOUP8V8G5qigWEaweRqqFHKVEs&s=10" alt="Insignia I.E. N.° 86002 Jorge Basadre Grohmann">
+              <svg class="simb-fallback d-none" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5c4-1 7 0 10 2 3-2 6-3 10-2v13c-4-1-7 0-10 2-3-2-6-3-10-2z"/><path d="M12 7v13"/></svg>
+            </div>
+            <div>
+              <p class="text-uppercase small tracking-wide mb-0 text-info fw-semibold">Institución Educativa</p>
+              <h2 class="h3 fw-bold mb-0">I.E. N.° 86002 “Jorge Basadre Grohmann”</h2>
+            </div>
+          </div>
+          <p class="lead fs-6 text-light opacity-90 mb-3">
+            <i class="bi bi-geo-alt-fill text-warning me-1"></i> Nicrupampa · Independencia · Huaraz · Áncash
+          </p>
+          <p class="text-light opacity-75 mb-4">
+            Gestión integral de matrículas, control de asistencia diaria, alertas tempranas de ausentismo, horarios y boletas por niveles de logro (AD, A, B, C).
+          </p>
+          <div class="row g-2 text-start">
+            <div class="col-4">
+              <div class="hero-stat p-2 rounded-3">
+                <strong class="d-block fs-5">330</strong>
+                <small class="text-light opacity-75">Estudiantes</small>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="hero-stat p-2 rounded-3">
+                <strong class="d-block fs-5">15</strong>
+                <small class="text-light opacity-75">Secciones</small>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="hero-stat p-2 rounded-3">
+                <strong class="d-block fs-5">11</strong>
+                <small class="text-light opacity-75">Áreas CNEB</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-content small text-light opacity-75">
+          Centro de Aplicación · Nivel Secundaria (1.° a 5.° grado)
+        </div>
+      </div>
+
+      <!-- Panel Formulario Derecho -->
+      <div class="col-lg-6 d-flex align-items-center justify-content-center p-4 p-md-5 bg-white">
+        <div class="login-card w-100">
+          <div class="d-flex align-items-center gap-3 mb-2">
+            <div class="logo-box-sm border">
+              <img class="logo-web" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQs0nvgKzHVLsqVtUKJb37McKGwcChzAIOUP8V8G5qigWEaweRqqFHKVEs&s=10" alt="Logo SIA-Net">
+              <svg class="simb-fallback d-none" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5c4-1 7 0 10 2 3-2 6-3 10-2v13c-4-1-7 0-10 2-3-2-6-3-10-2z"/><path d="M12 7v13"/></svg>
+            </div>
+            <div>
+              <h1 class="h2 fw-extrabold text-primary-inst mb-0">SIA<span class="text-primary">-Net</span></h1>
+              <small class="text-muted fw-medium">Sistema de Información Académica</small>
+            </div>
+          </div>
+          <p class="text-muted small mb-4">Inicia sesión con tus credenciales institucionales o selecciona un perfil de demostración.</p>
+
+          <form id="fLogin" novalidate>
+            <div class="mb-3">
+              <label for="rolSel" class="form-label fw-semibold small">Perfil / Rol de acceso <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text bg-light"><i class="bi bi-person-badge text-primary"></i></span>
+                <select id="rolSel" class="form-select" required aria-describedby="rolErr">
+                  <option value="">Selecciona un rol de ingreso…</option>
+                  <option value="ADMINISTRATIVO">ADMINISTRATIVO (Dirección / Secretaría)</option>
+                  <option value="DOCENTE">DOCENTE (Tutor / Área Curricular)</option>
+                  <option value="APODERADO">APODERADO (Padre / Madre de familia)</option>
+                </select>
+              </div>
+              <div class="text-danger small mt-1" id="rolErr"></div>
+            </div>
+
+            <div class="mb-3">
+              <label for="loginUser" class="form-label fw-semibold small">Usuario o DNI</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light"><i class="bi bi-person text-muted"></i></span>
+                <input id="loginUser" type="text" class="form-control" placeholder="Ej. 45891234 o rquispe" autocomplete="username">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="loginPass" class="form-label fw-semibold small">Contraseña</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light"><i class="bi bi-lock text-muted"></i></span>
+                <input id="loginPass" type="password" class="form-control" placeholder="••••••••" autocomplete="current-password">
+                <button class="btn btn-outline-secondary" type="button" id="togglePass" aria-label="Mostrar u ocultar contraseña">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="d-grid gap-2 mt-4">
+              <button class="btn btn-inst btn-lg fw-semibold shadow-sm" type="submit">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Ingresar al sistema
+              </button>
+              <button class="btn btn-outline-secondary sobre" type="button">
+                <i class="bi bi-info-circle me-1"></i>Sobre la institución
+              </button>
+            </div>
+
+            <div class="alert alert-warning d-flex align-items-start gap-2 mt-3 mb-2 py-2 px-3 small" role="note">
+              <i class="bi bi-exclamation-triangle-fill mt-1"></i>
+              <div>Demostración académica con datos ficticios. Los cambios se conservan en memoria hasta recargar la página.</div>
+            </div>
+            <p class="text-center text-muted extra-small mb-0">
+              Prototipo académico · Sin conexión a los sistemas oficiales de la institución.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
+<!-- =========================================================
+     APLICACIÓN PRINCIPAL (SPA CON BOOTSTRAP 5.3.8)
+     ========================================================= -->
 <div id="app" hidden>
   <div id="ov"></div>
+
+  <!-- Sidebar Oscuro -->
   <aside id="side" aria-label="Barra lateral">
-    <div class="logo"><svg class="simb" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5c4-1 7 0 10 2 3-2 6-3 10-2v13c-4-1-7 0-10 2-3-2-6-3-10-2z"/><path d="M12 7v13"/></svg><div>SIA<span>-Net</span><small>I.E. 86002 · J. Basadre G.</small></div></div>
-    <nav id="nav" aria-label="Módulos"></nav>
-    <div class="usr"><strong id="uNom"></strong><span id="uDet" style="color:#94a3b8"></span><span id="uRol" class="badge b-azul" style="align-self:flex-start"></span>
-      <button class="btn sec" id="btnSalir" type="button">Cerrar sesión</button></div>
+    <div class="logo-brand d-flex align-items-center gap-2 pb-3 mb-3 border-bottom border-secondary border-opacity-25">
+      <div class="logo-box-sm bg-white">
+        <img class="logo-web" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQs0nvgKzHVLsqVtUKJb37McKGwcChzAIOUP8V8G5qigWEaweRqqFHKVEs&s=10" alt="Insignia">
+        <svg class="simb-fallback d-none" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5c4-1 7 0 10 2 3-2 6-3 10-2v13c-4-1-7 0-10 2-3-2-6-3-10-2z"/><path d="M12 7v13"/></svg>
+      </div>
+      <div>
+        <div class="fw-bold fs-5 text-white lh-1">SIA<span class="text-info">-Net</span></div>
+        <small class="text-secondary d-block mt-1" style="font-size:.7rem;">I.E. 86002 · J. Basadre G.</small>
+      </div>
+    </div>
+
+    <nav id="nav" class="d-flex flex-column gap-1 flex-grow-1 overflow-auto" aria-label="Módulos"></nav>
+
+    <div class="usr-card pt-3 mt-2 border-top border-secondary border-opacity-25">
+      <div class="d-flex align-items-center gap-2 mb-2">
+        <div class="avatar-circle" id="uAvatar">RQ</div>
+        <div class="min-w-0">
+          <strong id="uNom" class="d-block text-white text-truncate small"></strong>
+          <span id="uDet" class="d-block text-secondary text-truncate" style="font-size:.75rem;"></span>
+        </div>
+      </div>
+      <div class="d-flex align-items-center justify-content-between gap-2">
+        <span id="uRol" class="badge text-bg-primary"></span>
+        <button class="btn btn-sm btn-outline-light" id="btnSalir" type="button">
+          <i class="bi bi-box-arrow-left me-1"></i>Salir
+        </button>
+      </div>
+    </div>
   </aside>
-  <div class="col">
-    <header class="top">
-      <button class="btn sec" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="side">☰</button>
-      <h1 id="titulo">Inicio</h1>
-      <div class="campo" style="min-width:200px;flex:1;max-width:340px"><label class="vh" for="busq">Búsqueda</label>
-        <input id="busq" type="search" autocomplete="off"><small id="busqAy" style="color:var(--mu)"></small></div>
-      <button class="btn sec" id="btnPdf" type="button" hidden>Descargar PDF</button>
-      <div class="bell"><button class="btn sec" id="bell" type="button" aria-label="Notificaciones" aria-expanded="false" aria-controls="panelC">🔔</button><span class="n" id="bellN" hidden></span></div>
+
+  <!-- Columna Principal -->
+  <div class="col-main">
+    <header class="topbar shadow-sm">
+      <button class="btn btn-outline-secondary btn-sm" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="side">
+        <i class="bi bi-list fs-5"></i>
+      </button>
+
+      <div class="d-flex align-items-center gap-2 flex-grow-1 min-w-0">
+        <h1 id="titulo" class="h5 fw-bold text-primary-inst mb-0 text-truncate">Inicio</h1>
+      </div>
+
+      <div class="search-wrap">
+        <label class="visually-hidden" for="busq">Búsqueda</label>
+        <div class="input-group input-group-sm">
+          <span class="input-group-text bg-light border-end-0"><i class="bi bi-search text-muted"></i></span>
+          <input id="busq" class="form-control border-start-0" type="search" autocomplete="off">
+        </div>
+        <small id="busqAy" class="text-muted d-block" style="font-size:.7rem;"></small>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-sm btn-inst" id="btnNuevaMat" type="button" hidden>
+          <i class="bi bi-person-plus-fill me-1"></i><span class="d-none d-md-inline">Nueva matrícula</span>
+        </button>
+        <button class="btn btn-sm btn-outline-primary" id="btnPdf" type="button" hidden>
+          <i class="bi bi-file-earmark-pdf-fill me-1"></i><span class="d-none d-sm-inline">Descargar PDF</span>
+        </button>
+        <div class="position-relative">
+          <button class="btn btn-sm btn-outline-secondary position-relative" id="bell" type="button" aria-label="Notificaciones" aria-expanded="false" aria-controls="panelC">
+            <i class="bi bi-bell-fill"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="bellN" hidden></span>
+          </button>
+        </div>
+      </div>
     </header>
-    <div id="panelC" class="card" hidden role="region" aria-label="Comunicados recientes"></div>
-    <main id="main" tabindex="-1"></main>
-    <footer class="pie">Prototipo académico · Datos ficticios · Sin conexión a los sistemas oficiales de la institución<br><button class="btn sm sec sobre" type="button">Sobre la institución</button></footer>
+
+    <div id="panelC" class="card shadow-lg border" hidden role="region" aria-label="Comunicados recientes"></div>
+
+    <main id="main" class="container-fluid p-3 p-md-4" tabindex="-1"></main>
+
+    <footer class="footer-inst text-center text-muted small py-3 px-3 mt-auto border-top bg-white">
+      <div>Prototipo académico · Datos ficticios · I.E. N.° 86002 “Jorge Basadre Grohmann” — Independencia, Huaraz</div>
+      <button class="btn btn-link btn-sm text-decoration-none sobre p-0 mt-1" type="button">Sobre la institución</button>
+    </footer>
   </div>
 </div>
-<div id="toasts" role="status" aria-live="polite"></div>
 
+<!-- Contenedor de Toasts -->
+<div id="toasts" class="toast-container position-fixed bottom-0 end-0 p-3" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 <script>
 /* ============ SIA-Net: prototipo académico, todo en memoria ============ */
-/* LOGO INSTITUCIONAL (opcional): pega aquí la URL (https://...) o una imagen data: de un logo que tengas autorización
-   de usar. Si queda vacío o la imagen no carga, se mantiene el símbolo de libro integrado. */
 const LOGO_URL = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQs0nvgKzHVLsqVtUKJb37McKGwcChzAIOUP8V8G5qigWEaweRqqFHKVEs&s=10';
-var estudiantesDB, docentesDB, comunicadosDB, justificacionesDB, asistenciasDB, calificacionesDB; // var => visibles en window
+var estudiantesDB, docentesDB, comunicadosDB, justificacionesDB, asistenciasDB, calificacionesDB, conductaDB;
 
 const CURSOS = ['Matemática','Comunicación','Ciencia y Tecnología','Historia','Inglés','Educación Física'];
 const SECS = ['A','B','C'];
@@ -148,428 +246,1178 @@ const $ = (s, r=document) => r.querySelector(s);
 const nombreEst = e => e.apellidos + ', ' + e.nombres;
 const estPorId = id => estudiantesDB.find(e => e.id === id);
 
-/* Helper DOM seguro: todo texto entra por textContent/nodos de texto; los eventos usan addEventListener. */
+/* Helper DOM seguro */
 function h(tag, a = {}, ...c) {
   const e = document.createElement(tag);
-  for (const k in a) { const v = a[k];
-    if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v;
+  for (const k in a) {
+    const v = a[k];
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
     else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
-    else if (v !== false && v != null) e.setAttribute(k, v === true ? '' : v); }
+    else if (v !== false && v != null) e.setAttribute(k, v === true ? '' : v);
+  }
   c.flat().forEach(x => x != null && x !== false && e.append(x.nodeType ? x : document.createTextNode(x)));
   return e;
 }
-const badge = (t, k) => h('span', {class:'badge b-'+k, text:t});
-const KB = {Matriculado:'ok',Retirado:'bad',Presente:'ok',Tardanza:'warn',Ausente:'bad',Pendiente:'warn',Aprobada:'ok',Rechazada:'bad'};
+
+const badge = (t, k) => {
+  const map = { ok: 'text-bg-success', warn: 'text-bg-warning', bad: 'text-bg-danger', azul: 'text-bg-primary', sec: 'text-bg-secondary' };
+  return h('span', { class: 'badge rounded-pill ' + (map[k] || 'text-bg-primary'), text: t });
+};
+const KB = { Matriculado:'ok', Retirado:'bad', Presente:'ok', Tardanza:'warn', Ausente:'bad', Pendiente:'warn', Aprobada:'ok', Rechazada:'bad', Mérito:'ok', Demérito:'bad', Observación:'azul' };
 const bEstado = t => badge(t, KB[t] || 'azul');
-const campo = (id, lbl, ctl) => h('div', {class:'campo'}, h('label', {for:id, text:lbl}), ctl);
-const sel = (id, opts, val, fn, dis) => { const s = h('select', {id, disabled:!!dis, onchange:e => fn(e.target.value)}, opts.map(([v,t]) => h('option', {value:v, text:t}))); s.value = val; return s; };
-const tabla = (heads, rows) => h('div', {class:'tw'}, h('table', {}, h('thead', {}, h('tr', {}, heads.map(t => h('th', {scope:'col', text:t})))), h('tbody', {}, rows.map(r => h('tr', {}, r.map(x => h('td', {}, x)))))));
-const vacio = t => h('div', {class:'tw'}, h('div', {class:'vacio', text:t}));
-const ICO = {inicio:'<path d="M3 11l9-8 9 8v10H3z"/>',matriculas:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',docentes:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6"/><path d="M17 8h4M17 12h4"/>',asistencias:'<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 12l3 3 5-6"/>',calificaciones:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',justificaciones:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',comunicados:'<path d="M3 11v3l14 5V6L3 11z"/><path d="M7 14v5"/>'};
-const ico = k => { const s = h('span', {class:'ico','aria-hidden':'true'}); s.innerHTML = '<svg viewBox="0 0 24 24">' + ICO[k] + '</svg>'; return s; }; // SVG estático y confiable
+
+const campo = (id, lbl, ctl) => h('div', { class: 'campo-bs' }, h('label', { class: 'form-label small fw-semibold text-muted mb-1', for: id, text: lbl }), ctl);
+const sel = (id, opts, val, fn, dis) => {
+  const s = h('select', { id, class: 'form-select form-select-sm', disabled: !!dis, onchange: e => fn(e.target.value) }, opts.map(([v, t]) => h('option', { value: v, text: t })));
+  s.value = val;
+  return s;
+};
+const tabla = (heads, rows) => h('div', { class: 'tw table-responsive shadow-sm' },
+  h('table', { class: 'table table-hover align-middle mb-0' },
+    h('thead', { class: 'table-light' }, h('tr', {}, heads.map(t => h('th', { scope: 'col', text: t })))),
+    h('tbody', {}, rows.map(r => h('tr', {}, r.map(x => h('td', {}, x)))))
+  )
+);
+const vacio = t => h('div', { class: 'card p-5 text-center text-muted' }, h('i', { class: 'bi bi-inbox fs-1 d-block mb-2 opacity-50' }), h('span', { text: t }));
+
+const BS_ICO = {
+  inicio: 'bi-speedometer2',
+  horarios: 'bi-calendar3-week',
+  matriculas: 'bi-mortarboard-fill',
+  docentes: 'bi-person-workspace',
+  asistencias: 'bi-check2-square',
+  calificaciones: 'bi-journal-check',
+  justificaciones: 'bi-file-earmark-medical',
+  conducta: 'bi-award',
+  comunicados: 'bi-megaphone-fill'
+};
+const ico = k => h('i', { class: 'bi ' + (BS_ICO[k] || 'bi-circle'), 'aria-hidden': 'true' });
 
 /* ---------- Generación de datos (determinista, una sola vez) ---------- */
 function generarDatosIniciales() {
-  let s = 20260; // PRNG simple con semilla fija para resultados repetibles
+  let s = 20260;
   const rnd = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const pick = a => a[Math.floor(rnd() * a.length)];
   const NOM = ['José','Luis','Carlos','Miguel','Diego','Juan','Jorge','Andrés','Fabrián','Renzo','María','Lucía','Rosa','Ana','Carmen','Valeria','Camila','Fiorella','Daniela','Milagros','Sofía','Kevin'];
   const APE = ['Quispe','Huamán','Flores','Rojas','Mamani','Condori','Torres','Vargas','Castillo','Ramos','Sánchez','Gutiérrez','Chávez','Paredes','Salazar','Díaz','Mendoza','Ríos','Espinoza','Cruz'];
-  estudiantesDB = []; let n = 0;
-  for (let g = 1; g <= 5; g++) for (const sec of SECS) for (let k = 0; k < 22; k++) { // 5 grados x 3 secciones x 22 = 330
-    n++; const ape = pick(APE) + ' ' + pick(APE);
-    estudiantesDB.push({ id:'E' + String(n).padStart(3,'0'),
-      dni:String((30000000 + n * 104729) % 60000000).padStart(8,'0'), // 104729 es primo => DNI únicos
-      nombres:pick(NOM) + ' ' + pick(NOM), apellidos:ape, grado:g, seccion:sec,
-      estado:n % 23 === 0 ? 'Retirado' : 'Matriculado', tutor:pick(NOM) + ' ' + ape.split(' ')[0] + ' ' + pick(APE) }); // ~1 retirado por aula
+
+  estudiantesDB = [];
+  let n = 0;
+  for (let g = 1; g <= 5; g++) {
+    for (const sec of SECS) {
+      for (let k = 0; k < 22; k++) {
+        n++;
+        const ape = pick(APE) + ' ' + pick(APE);
+        estudiantesDB.push({
+          id: 'E' + String(n).padStart(3, '0'),
+          dni: String((30000000 + n * 104729) % 60000000).padStart(8, '0'),
+          nombres: pick(NOM) + ' ' + pick(NOM),
+          apellidos: ape,
+          grado: g,
+          seccion: sec,
+          estado: n % 23 === 0 ? 'Retirado' : 'Matriculado',
+          tutor: pick(NOM) + ' ' + ape.split(' ')[0] + ' ' + pick(APE)
+        });
+      }
+    }
   }
+
   const esp = ['Matemática','Comunicación','Ciencia y Tecnología','Historia','Inglés','Educación Física','Arte','Educación para el Trabajo','Formación Ciudadana','Religión'];
   const aul = [['3A','4B'],['3A','1A'],['3A','2C'],['3A','5A'],['3A','4C'],['1B','2B'],['2A','3B'],['1C','5B'],['4A','5C'],['3C','2B']];
-  docentesDB = esp.map((e, i) => ({ id:'D' + String(i+1).padStart(2,'0'), nombres:pick(NOM), apellidos:pick(APE) + ' ' + pick(APE), especialidad:e, aulas:aul[i] }));
-  docentesDB[0].nombres = 'Elena'; docentesDB[0].apellidos = 'Paredes Ríos'; // docente de la sesión demo
+  docentesDB = esp.map((e, i) => ({
+    id: 'D' + String(i + 1).padStart(2, '0'),
+    nombres: pick(NOM),
+    apellidos: pick(APE) + ' ' + pick(APE),
+    especialidad: e,
+    aulas: aul[i]
+  }));
+  docentesDB[0].nombres = 'Elena';
+  docentesDB[0].apellidos = 'Paredes Ríos';
+
   comunicadosDB = [
-    {id:'C1',titulo:'Cronograma de matrícula de secundaria',contenido:'Se informa el cronograma ficticio de matrícula 2027 para 1.º a 5.º de secundaria: del 14 al 18 de diciembre, de 8:00 a. m. a 1:00 p. m., en la oficina de Secretaría.',fecha:'2026-10-05',responsable:'Secretaría (ficticia)',roles:['ADMINISTRATIVO','DOCENTE','APODERADO']},
-    {id:'C2',titulo:'Reunión de padres de familia',contenido:'Se convoca a los padres de familia de secundaria a la reunión ficticia del viernes 23 de octubre, a las 6:00 p. m., para presentar el avance del bimestre.',fecha:'2026-10-08',responsable:'Coordinación de Tutoría (ficticia)',roles:['ADMINISTRATIVO','APODERADO']},
-    {id:'C3',titulo:'Evaluaciones bimestrales',contenido:'Las evaluaciones del IV bimestre se aplicarían del 9 al 13 de noviembre. Los docentes registran las notas hasta el 16 de noviembre (fechas de ejemplo).',fecha:'2026-10-09',responsable:'Coordinación académica (ficticia)',roles:['ADMINISTRATIVO','DOCENTE','APODERADO']},
-    {id:'C4',titulo:'Actividades de aniversario institucional',contenido:'Se coordinan actividades por el aniversario institucional: pasacalle, feria académica y presentaciones artísticas. Programa y responsables ficticios.',fecha:'2026-10-12',responsable:'Comisión de aniversario (ficticia)',roles:['ADMINISTRATIVO','DOCENTE','APODERADO']},
-    {id:'C5',titulo:'Uso responsable del Aula de Innovación Pedagógica',contenido:'Reserva el horario con anticipación, cuida los equipos y usa internet solo para fines pedagógicos. Normas de ejemplo para la demostración.',fecha:'2026-10-14',responsable:'Docente de aula de innovación (ficticio)',roles:['ADMINISTRATIVO','DOCENTE','APODERADO']}];
-  // Asistencias: últimos 5 días hábiles solo para 3.º A (Presente/Tardanza/Ausente)
-  asistenciasDB = []; const al3A = aulaDe(3,'A'); let d = new Date(), dias = [];
-  while (dias.length < 5) { if (d.getDay() % 6) dias.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')); d.setDate(d.getDate() - 1); }
-  dias.forEach(f => al3A.forEach(e => { const r = rnd(); asistenciasDB.push({id:'A'+asistenciasDB.length, estudianteId:e.id, fecha:f, estado:r < .85 ? 'Presente' : r < .93 ? 'Tardanza' : 'Ausente'}); }));
-  calificacionesDB = []; // 3.º A, bimestre 1
-  al3A.forEach(e => CURSOS.forEach(c => calificacionesDB.push({id:'N'+calificacionesDB.length, estudianteId:e.id, curso:c, bimestre:1, nota:8 + Math.floor(rnd() * 12)})));
+    { id: 'C1', titulo: 'Cronograma de matrícula de secundaria', contenido: 'Se informa el cronograma ficticio de matrícula 2027 para 1.º a 5.º de secundaria: del 14 al 18 de diciembre, de 8:00 a. m. a 1:00 p. m., en la oficina de Secretaría.', fecha: '2026-10-05', responsable: 'Secretaría (ficticia)', roles: ['ADMINISTRATIVO','DOCENTE','APODERADO'] },
+    { id: 'C2', titulo: 'Reunión de padres de familia', contenido: 'Se convoca a los padres de familia de secundaria a la reunión ficticia del viernes 23 de octubre, a las 6:00 p. m., para presentar el avance del bimestre.', fecha: '2026-10-08', responsable: 'Coordinación de Tutoría (ficticia)', roles: ['ADMINISTRATIVO','APODERADO'] },
+    { id: 'C3', titulo: 'Evaluaciones bimestrales', contenido: 'Las evaluaciones del IV bimestre se aplicarían del 9 al 13 de noviembre. Los docentes registran las notas hasta el 16 de noviembre (fechas de ejemplo).', fecha: '2026-10-09', responsable: 'Coordinación académica (ficticia)', roles: ['ADMINISTRATIVO','DOCENTE','APODERADO'] },
+    { id: 'C4', titulo: 'Actividades de aniversario institucional', contenido: 'Se coordinan actividades por el aniversario institucional: pasacalle, feria académica y presentaciones artísticas. Programa y responsables ficticios.', fecha: '2026-10-12', responsable: 'Comisión de aniversario (ficticia)', roles: ['ADMINISTRATIVO','DOCENTE','APODERADO'] },
+    { id: 'C5', titulo: 'Uso responsable del Aula de Innovación Pedagógica', contenido: 'Reserva el horario con anticipación, cuida los equipos y usa internet solo para fines pedagógicos. Normas de ejemplo para la demostración.', fecha: '2026-10-14', responsable: 'Docente de aula de innovación (ficticio)', roles: ['ADMINISTRATIVO','DOCENTE','APODERADO'] }
+  ];
+
+  asistenciasDB = [];
+  const al3A = aulaDe(3, 'A');
+  let d = new Date(), dias = [];
+  while (dias.length < 5) {
+    if (d.getDay() % 6) dias.push(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'));
+    d.setDate(d.getDate() - 1);
+  }
+  dias.forEach((f, di) => al3A.forEach((e, idx) => {
+    const r = rnd();
+    // Forzamos 2 alumnos con ausentismo reiterado para activar alertas tempranas
+    const est = (idx === 1 && di < 3) || (idx === 4 && di < 2) ? 'Ausente' : (r < .85 ? 'Presente' : r < .93 ? 'Tardanza' : 'Ausente');
+    asistenciasDB.push({ id: 'A' + asistenciasDB.length, estudianteId: e.id, fecha: f, estado: est });
+  }));
+
+  calificacionesDB = [];
+  al3A.forEach(e => CURSOS.forEach(c => calificacionesDB.push({ id: 'N' + calificacionesDB.length, estudianteId: e.id, curso: c, bimestre: 1, nota: 8 + Math.floor(rnd() * 12) })));
+
   const ap = al3A[0].id, otros = estudiantesDB.filter(e => e.estado === 'Matriculado' && e.grado !== 3);
   const mot = ['Cita médica','Enfermedad (resfriado)','Viaje familiar','Trámite de documentos','Fallecimiento de familiar','Control odontológico'];
-  justificacionesDB = [0,1,2,3,4,5].map(i => ({id:'J'+(i+1), estudianteId:otros[i*40].id, fecha:'2026-10-0'+(i+1), motivo:mot[i], estado:['Pendiente','Aprobada','Pendiente','Rechazada','Pendiente','Aprobada'][i]}));
-  justificacionesDB.push({id:'J7', estudianteId:ap, fecha:'2026-10-02', motivo:'Cita médica', estado:'Aprobada'}, {id:'J8', estudianteId:ap, fecha:'2026-10-09', motivo:'Enfermedad (gripe)', estado:'Pendiente'});
+  justificacionesDB = [0,1,2,3,4,5].map(i => ({ id: 'J' + (i + 1), estudianteId: otros[i * 40].id, fecha: '2026-10-0' + (i + 1), motivo: mot[i], estado: ['Pendiente','Aprobada','Pendiente','Rechazada','Pendiente','Aprobada'][i] }));
+  justificacionesDB.push(
+    { id: 'J7', estudianteId: ap, fecha: '2026-10-02', motivo: 'Cita médica', estado: 'Aprobada' },
+    { id: 'J8', estudianteId: ap, fecha: '2026-10-09', motivo: 'Enfermedad (gripe)', estado: 'Pendiente' }
+  );
+
+  conductaDB = [
+    { id: 'K1', estudianteId: al3A[0].id, fecha: '2026-10-06', tipo: 'Mérito', descripcion: 'Participación destacada en la feria escolar de ciencias.', autor: 'Prof. Elena Paredes' },
+    { id: 'K2', estudianteId: al3A[2].id, fecha: '2026-10-08', tipo: 'Observación', descripcion: 'Se recomienda reforzar puntualidad al ingreso del turno tarde.', autor: 'Auxiliar de Educación' },
+    { id: 'K3', estudianteId: al3A[5].id, fecha: '2026-10-11', tipo: 'Demérito', descripcion: 'Incumplimiento reiterado en la entrega de actividades grupales.', autor: 'Prof. Elena Paredes' }
+  ];
 }
 const aulaDe = (g, s) => (estudiantesDB || []).filter(e => e.grado === g && e.seccion === s && e.estado === 'Matriculado');
 
-/* ---------- Permisos ----------
-   AVISO: este RBAC es solo una simulación de interfaz. Una aplicación real DEBE validar
-   la autorización en el servidor; ocultar menús o comprobar en el cliente no protege datos. */
+/* ---------- Permisos ---------- */
 const PERMISOS = {
-  ADMINISTRATIVO:{inicio:'general',matriculas:'general',docentes:'general',asistencias:'todas',calificaciones:'todas',justificaciones:'revisar',comunicados:'crear'},
-  DOCENTE:{inicio:'propio',asistencias:'aula',calificaciones:'aula',comunicados:'leer'},
-  APODERADO:{inicio:'propio',calificaciones:'propio',justificaciones:'propias',comunicados:'leer'}};
-PERMISOS.ADMINISTRATIVO.horarios = 'todas'; PERMISOS.DOCENTE.horarios = 'aula'; PERMISOS.APODERADO.horarios = 'propio';
-ICO.horarios = '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M8 2v5M16 2v5M9 10v11M15 10v11"/>';
-const MODS = [['horarios','Horario escolar'],['inicio','Inicio'],['matriculas','Matrículas y grados'],['docentes','Docentes'],['asistencias','Asistencias'],['calificaciones','Calificaciones'],['justificaciones','Justificaciones'],['comunicados','Comunicados']];
+  ADMINISTRATIVO: { inicio:'general', horarios:'todas', matriculas:'general', docentes:'general', asistencias:'todas', calificaciones:'todas', justificaciones:'revisar', conducta:'crear', comunicados:'crear' },
+  DOCENTE: { inicio:'propio', horarios:'aula', asistencias:'aula', calificaciones:'aula', conducta:'crear', comunicados:'leer' },
+  APODERADO: { inicio:'propio', horarios:'propio', calificaciones:'propio', justificaciones:'propias', conducta:'propio', comunicados:'leer' }
+};
+const MODS = [
+  ['inicio', 'Inicio'],
+  ['horarios', 'Horario escolar'],
+  ['matriculas', 'Matrículas y grados'],
+  ['docentes', 'Docentes'],
+  ['asistencias', 'Asistencias'],
+  ['calificaciones', 'Calificaciones'],
+  ['justificaciones', 'Justificaciones'],
+  ['conducta', 'Conducta'],
+  ['comunicados', 'Comunicados']
+];
 let sesion = null;
 const nivel = m => sesion && PERMISOS[sesion.rol][m];
 const puedeAcceder = m => !!nivel(m);
 
 /* ---------- Estado de vista ---------- */
 let vista = 'inicio', pag = 1, leidos = new Set();
-const F = {grado:'', seccion:'', estado:''};          // filtros de matrículas
-let A = {g:3, s:'A', fecha:hoy()};                     // selección de asistencias
-let C = {g:3, s:'A', curso:CURSOS[0], bim:1};          // selección de calificaciones
-let B = {clave:'', d:{}, sucio:false, inv:new Set()};  // borrador sin guardar (asistencia/notas)
-let JF = '';                                           // filtro de justificaciones
+const F = { grado: '', seccion: '', estado: '' };
+let A = { g: 3, s: 'A', fecha: hoy() };
+let C = { g: 3, s: 'A', curso: CURSOS[0], bim: 1 };
+let B = { clave: '', d: {}, sucio: false, inv: new Set() };
+let JF = '';
 const PAGINA = 15;
 
 /* ---------- Sesión ---------- */
-function iniciarSesion(rol) {
-  const e3 = aulaDe(3,'A')[0];
-  if (rol === 'ADMINISTRATIVO') sesion = {rol, nombre:'Rosa Quispe Mendoza', detalle:'Administrativo de demostración'};
-  else if (rol === 'DOCENTE') { const d = docentesDB[0]; sesion = {rol, nombre:d.nombres + ' ' + d.apellidos, detalle:d.especialidad + ' · 3.º A', aulas:d.aulas}; }
-  else sesion = {rol, nombre:e3.tutor, detalle:'Apoderado de demostración · 3 hijos vinculados', estId:e3.id, hijos:[e3.id, aulaDe(1,'B')[0].id, aulaDe(5,'C')[0].id]};
-  $('#login').hidden = true; const app = $('#app'); app.hidden = false; app.classList.add('entra');
-  $('#uNom').textContent = sesion.nombre; $('#uDet').textContent = sesion.detalle; $('#uRol').textContent = rol;
-  $('#nav').replaceChildren(...MODS.filter(([m]) => puedeAcceder(m)).map(([m, t]) => h('button', {class:'nav', type:'button', 'data-mod':m}, ico(m), t)));
-  B = {clave:'', d:{}, sucio:false, inv:new Set()}; A = {g:3, s:'A', fecha:hoy()}; C = {g:3, s:'A', curso:CURSOS[0], bim:1};
-  navegarA('inicio'); showToast('Bienvenido/a, ' + sesion.nombre.split(' ')[0] + '. Rol: ' + rol, 'ok');
+function iniciarSesion(rol, usuarioInput) {
+  const e3 = aulaDe(3, 'A')[0];
+  if (rol === 'ADMINISTRATIVO') {
+    sesion = { rol, nombre: usuarioInput || 'Rosa Quispe Mendoza', detalle: 'Administrativo · Dirección' };
+  } else if (rol === 'DOCENTE') {
+    const d = docentesDB[0];
+    sesion = { rol, nombre: usuarioInput || (d.nombres + ' ' + d.apellidos), detalle: d.especialidad + ' · 3.º A', aulas: d.aulas };
+  } else {
+    sesion = { rol, nombre: usuarioInput || e3.tutor, detalle: 'Apoderado · 3 hijos vinculados', estId: e3.id, hijos: [e3.id, aulaDe(1, 'B')[0].id, aulaDe(5, 'C')[0].id] };
+  }
+
+  $('#login').hidden = true;
+  const app = $('#app');
+  app.hidden = false;
+  app.classList.add('entra');
+
+  $('#uNom').textContent = sesion.nombre;
+  $('#uDet').textContent = sesion.detalle;
+  $('#uRol').textContent = rol;
+  $('#uAvatar').textContent = sesion.nombre.split(' ').slice(0, 2).map(x => x[0]).join('').toUpperCase();
+
+  $('#nav').replaceChildren(...MODS.filter(([m]) => puedeAcceder(m)).map(([m, t]) => h('button', { class: 'nav', type: 'button', 'data-mod': m }, ico(m), h('span', { text: t }))));
+  B = { clave: '', d: {}, sucio: false, inv: new Set() };
+  A = { g: 3, s: 'A', fecha: hoy() };
+  C = { g: 3, s: 'A', curso: CURSOS[0], bim: 1 };
+  navegarA('inicio');
+  showToast('Bienvenido/a, ' + sesion.nombre.split(' ')[0] + ' (' + rol + ').', 'ok');
 }
+
 function cerrarSesion() {
   if (B.sucio && !confirm('Hay cambios sin guardar. ¿Cerrar sesión de todos modos?')) return;
-  sesion = null; cerrarModal(); cerrarPanel(); cerrarMenu();
-  $('#main').replaceChildren(); $('#nav').replaceChildren(); $('#busq').value = '';
-  $('#app').hidden = true; $('#app').classList.remove('entra'); $('#login').hidden = false;
-  $('#rolSel').value = ''; $('#rolErr').textContent = ''; $('#rolSel').focus(); B.sucio = false;
+  sesion = null;
+  cerrarModal();
+  cerrarPanel();
+  cerrarMenu();
+  $('#main').replaceChildren();
+  $('#nav').replaceChildren();
+  $('#busq').value = '';
+  $('#app').hidden = true;
+  $('#app').classList.remove('entra');
+  $('#login').hidden = false;
+  $('#fLogin').reset();
+  $('#rolErr').textContent = '';
+  $('#rolSel').focus();
+  B.sucio = false;
 }
 
 /* ---------- Navegación SPA ---------- */
 function navegarA(m) {
   if (!puedeAcceder(m)) { showToast('No tienes permiso para acceder a este módulo.', 'error'); return false; }
   if (m !== vista && B.sucio) { if (!confirm('Tienes cambios sin guardar. ¿Descartarlos?')) return false; }
-  if (m !== vista) { B = {clave:'', d:{}, sucio:false, inv:new Set()}; $('#busq').value = ''; pag = 1; }
-  vista = m; cerrarMenu(); pintar(); $('#main').focus({preventScroll:true}); return true;
+  if (m !== vista) { B = { clave: '', d: {}, sucio: false, inv: new Set() }; $('#busq').value = ''; pag = 1; }
+  vista = m;
+  cerrarMenu();
+  pintar();
+  $('#main').focus({ preventScroll: true });
+  return true;
 }
-const RENDER = () => ({inicio:renderInicio, matriculas:renderMatriculas, docentes:renderDocentes, asistencias:renderAsistencias, calificaciones:renderCalificaciones, justificaciones:renderJustificaciones, comunicados:renderComunicados, horarios:renderHorarios})[vista]();
+
+const RENDER = () => ({
+  inicio: renderInicio,
+  matriculas: renderMatriculas,
+  docentes: renderDocentes,
+  asistencias: renderAsistencias,
+  calificaciones: renderCalificaciones,
+  justificaciones: renderJustificaciones,
+  conducta: renderConducta,
+  comunicados: renderComunicados,
+  horarios: renderHorarios
+})[vista]();
+
 function pintar() {
   const foco = document.activeElement && document.activeElement.id;
   $('#titulo').textContent = MODS.find(x => x[0] === vista)[1];
-  document.querySelectorAll('.nav').forEach(b => b.dataset.mod === vista ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current'));
-  const SP = {matriculas:'Nombre, apellido o DNI',docentes:'Docente o especialidad',asistencias:'Alumno del aula',calificaciones:'Alumno autorizado',comunicados:'Título o contenido',justificaciones:'Estudiante o motivo'};
+  document.querySelectorAll('.nav').forEach(b => b.dataset.mod === vista ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+
+  const SP = {
+    matriculas: 'Nombre, apellido o DNI',
+    docentes: 'Docente o especialidad',
+    asistencias: 'Alumno del aula',
+    calificaciones: 'Alumno autorizado',
+    conducta: 'Estudiante o descripción',
+    comunicados: 'Título o contenido',
+    justificaciones: 'Estudiante o motivo'
+  };
   const bq = $('#busq'), off = vista === 'inicio' || vista === 'horarios' || vista === 'calificaciones';
-  bq.disabled = off; bq.placeholder = off ? 'Búsqueda no disponible' : 'Buscar: ' + SP[vista];
-  $('#busqAy').textContent = vista === 'inicio' ? 'La búsqueda se activa en los módulos.' : off ? (sesion.rol === 'APODERADO' ? 'Consulta del estudiante seleccionado.' : 'Utiliza los filtros del módulo.') : '';
-  $('#btnPdf').hidden = !['matriculas','docentes','asistencias','calificaciones','justificaciones','horarios'].includes(vista);
-  $('#main').replaceChildren(); RENDER(); actualizarCampana();
+  bq.disabled = off;
+  bq.placeholder = off ? 'Búsqueda no disponible' : 'Buscar: ' + SP[vista];
+  $('#busqAy').textContent = vista === 'inicio' ? 'Activa en los módulos.' : off ? 'Usa los filtros del módulo.' : '';
+  $('#btnPdf').hidden = !['matriculas','docentes','asistencias','calificaciones','justificaciones','conducta','horarios'].includes(vista);
+  $('#btnNuevaMat').hidden = !(vista === 'matriculas' && sesion.rol === 'ADMINISTRATIVO');
+
+  $('#main').replaceChildren();
+  RENDER();
+  actualizarCampana();
   if (foco) { const e = document.getElementById(foco); if (e && e.focus && foco !== 'busq') e.focus(); }
 }
 
-/* ---------- Cálculos ---------- */
-const pctAsist = ids => { const r = asistenciasDB.filter(a => ids.includes(a.estudianteId)); return r.length ? Math.round(r.filter(a => a.estado === 'Presente').length * 100 / r.length) + '%' : '—'; };
-const promedio = ids => { const r = calificacionesDB.filter(a => ids.includes(a.estudianteId)); return r.length ? (r.reduce((s, x) => s + x.nota, 0) / r.length).toFixed(1) : '—'; };
+/* ---------- Cálculos y Alertas de Ausentismo ---------- */
+const pctAsist = ids => {
+  const r = asistenciasDB.filter(a => ids.includes(a.estudianteId));
+  return r.length ? Math.round(r.filter(a => a.estado === 'Presente').length * 100 / r.length) + '%' : '—';
+};
 const comunicadosRol = () => comunicadosDB.filter(c => c.roles.includes(sesion.rol)).sort((a, b) => b.fecha.localeCompare(a.fecha) || b.id.localeCompare(a.id));
-const stat = (v, l) => h('div', {class:'card stat'}, h('b', {text:String(v)}), h('span', {text:l}));
+const stat = (v, l, iconCls, colorCls) => h('div', { class: 'card stat-card shadow-sm border-0 h-100' },
+  h('div', { class: 'card-body d-flex align-items-center gap-3' },
+    h('div', { class: 'stat-ico ' + colorCls }, h('i', { class: 'bi ' + iconCls })),
+    h('div', {}, h('b', { class: 'fs-3 d-block lh-1 text-primary-inst', text: String(v) }), h('span', { class: 'text-muted small', text: l }))
+  )
+);
+
+function obtenerAlertasAusentismo(idsFiltro = null) {
+  const conteo = {};
+  asistenciasDB.forEach(a => {
+    if (idsFiltro && !idsFiltro.includes(a.estudianteId)) return;
+    if (!conteo[a.estudianteId]) conteo[a.estudianteId] = { faltas: 0, tardanzas: 0 };
+    if (a.estado === 'Ausente') conteo[a.estudianteId].faltas++;
+    if (a.estado === 'Tardanza') conteo[a.estudianteId].tardanzas++;
+  });
+  return Object.entries(conteo)
+    .filter(([, c]) => c.faltas >= 2 || c.tardanzas >= 2)
+    .map(([id, c]) => ({ est: estPorId(id), ...c }))
+    .filter(x => x.est);
+}
 
 /* ---------- Inicio ---------- */
 function renderInicio() {
   const m = $('#main'), r = sesion.rol, pend = j => j.filter(x => x.estado === 'Pendiente').length;
-  let cards;
-  if (r === 'ADMINISTRATIVO') cards = [stat(estudiantesDB.length, 'Estudiantes de demostración (total)'), stat(docentesDB.length, 'Docentes de demostración'), stat(pend(justificacionesDB), 'Justificaciones pendientes')];
-  else if (r === 'DOCENTE') { const ids = aulaDe(3,'A').map(e => e.id); cards = [stat(ids.length, 'Estudiantes de demostración en 3.º A'), stat(pctAsist(ids), 'Asistencia registrada (presentes)'), stat(calificacionesDB.filter(n => ids.includes(n.estudianteId)).length, 'Notas registradas en 3.º A')]; }
-  else { const ids = [sesion.estId]; cards = [stat(nombreEst(estPorId(sesion.estId)), 'Estudiante seleccionado'), stat(pctAsist(ids), 'Asistencia de tu estudiante'), stat(pend(justificacionesDB.filter(j => j.estudianteId === sesion.estId)), 'Tus justificaciones pendientes')]; }
-  if (r === 'APODERADO') m.append(selectorHijos());
-  m.append(h('div', {class:'grid3'}, cards), h('h2', {text:'Comunicados de demostración recientes', style:'margin:8px 0 12px'}), h('div', {class:'cards'}, comunicadosRol().slice(0, 3).map(tarjetaCom)),
-    h('h2', {text:'Accesos rápidos', style:'margin:20px 0 12px'}), h('div', {class:'row'}, MODS.filter(([k]) => k !== 'inicio' && puedeAcceder(k)).map(([k, t]) => h('button', {class:'btn sec', type:'button', onclick:() => navegarA(k)}, t))));
-}
-const tarjetaCom = c => h('article', {class:'card'}, badge('Comunicado de demostración', 'azul'), h('h3', {text:c.titulo, style:'margin-top:8px'}), h('small', {text:fd(c.fecha) + (c.responsable ? ' · ' + c.responsable : '')}), h('p', {text:c.contenido}));
+  let cards, idsScope = null;
 
-/* ---------- Matrículas y filtros ---------- */
+  if (r === 'ADMINISTRATIVO') {
+    cards = [
+      stat(estudiantesDB.filter(e => e.estado === 'Matriculado').length, 'Estudiantes matriculados', 'bi-people-fill', 'bg-primary-subtle text-primary'),
+      stat(docentesDB.length, 'Docentes activos', 'bi-person-badge-fill', 'bg-success-subtle text-success'),
+      stat(pend(justificacionesDB), 'Justificaciones pendientes', 'bi-clock-history', 'bg-warning-subtle text-warning')
+    ];
+  } else if (r === 'DOCENTE') {
+    idsScope = aulaDe(3, 'A').map(e => e.id);
+    cards = [
+      stat(idsScope.length, 'Estudiantes en 3.º A', 'bi-people-fill', 'bg-primary-subtle text-primary'),
+      stat(pctAsist(idsScope), 'Asistencia en 3.º A', 'bi-check-circle-fill', 'bg-success-subtle text-success'),
+      stat(conductaDB.filter(c => idsScope.includes(c.estudianteId)).length, 'Registros de conducta', 'bi-award-fill', 'bg-info-subtle text-info')
+    ];
+  } else {
+    idsScope = [sesion.estId];
+    cards = [
+      stat(nombreEst(estPorId(sesion.estId)), 'Estudiante seleccionado', 'bi-person-heart', 'bg-primary-subtle text-primary'),
+      stat(pctAsist(idsScope), 'Asistencia acumulada', 'bi-calendar-check-fill', 'bg-success-subtle text-success'),
+      stat(pend(justificacionesDB.filter(j => j.estudianteId === sesion.estId)), 'Justificaciones pendientes', 'bi-file-earmark-text-fill', 'bg-warning-subtle text-warning')
+    ];
+  }
+
+  if (r === 'APODERADO') m.append(selectorHijos());
+
+  // Grid de tarjetas KPI
+  m.append(h('div', { class: 'row g-3 mb-4' }, cards.map(c => h('div', { class: 'col-md-4' }, c))));
+
+  // Resumen visual de asistencia + Alertas tempranas
+  const regsAsist = asistenciasDB.filter(a => !idsScope || idsScope.includes(a.estudianteId));
+  const totA = Math.max(1, regsAsist.length);
+  const pPres = Math.round(regsAsist.filter(a => a.estado === 'Presente').length * 100 / totA);
+  const pTard = Math.round(regsAsist.filter(a => a.estado === 'Tardanza').length * 100 / totA);
+  const pAuse = Math.max(0, 100 - pPres - pTard);
+  const alertas = obtenerAlertasAusentismo(idsScope);
+
+  m.append(
+    h('div', { class: 'row g-3 mb-4' },
+      h('div', { class: 'col-lg-6' },
+        h('div', { class: 'card border-0 shadow-sm h-100' },
+          h('div', { class: 'card-body' },
+            h('h2', { class: 'h6 fw-bold text-primary-inst mb-3' }, h('i', { class: 'bi bi-bar-chart-fill me-2' }), 'Indicadores de asistencia (Muestra 3.º A)'),
+            h('div', { class: 'progress mb-3', style: 'height: 22px;' },
+              h('div', { class: 'progress-bar bg-success', style: `width:${pPres}%`, text: `Presente ${pPres}%` }),
+              h('div', { class: 'progress-bar bg-warning text-dark', style: `width:${pTard}%`, text: pTard > 6 ? `${pTard}%` : '' }),
+              h('div', { class: 'progress-bar bg-danger', style: `width:${pAuse}%`, text: pAuse > 6 ? `${pAuse}%` : '' })
+            ),
+            h('div', { class: 'd-flex flex-wrap gap-3 small text-muted' },
+              h('span', {}, h('i', { class: 'bi bi-circle-fill text-success me-1' }), `Presentes: ${pPres}%`),
+              h('span', {}, h('i', { class: 'bi bi-circle-fill text-warning me-1' }), `Tardanzas: ${pTard}%`),
+              h('span', {}, h('i', { class: 'bi bi-circle-fill text-danger me-1' }), `Inasistencias: ${pAuse}%`)
+            )
+          )
+        )
+      ),
+      h('div', { class: 'col-lg-6' },
+        h('div', { class: 'card border-0 shadow-sm h-100' },
+          h('div', { class: 'card-body' },
+            h('div', { class: 'd-flex justify-content-between align-items-center mb-2' },
+              h('h2', { class: 'h6 fw-bold text-danger mb-0' }, h('i', { class: 'bi bi-exclamation-octagon-fill me-2' }), 'Alertas tempranas de ausentismo'),
+              badge(alertas.length + ' alerta(s)', alertas.length ? 'bad' : 'ok')
+            ),
+            alertas.length
+              ? h('ul', { class: 'list-group list-group-flush small' }, alertas.map(al =>
+                  h('li', { class: 'list-group-item px-0 d-flex justify-content-between align-items-center' },
+                    h('div', {}, h('strong', { text: nombreEst(al.est) }), h('span', { class: 'text-muted ms-2', text: `(${al.est.grado}.º ${al.est.seccion})` })),
+                    badge(`${al.faltas} faltas · ${al.tardanzas} tard.`, 'bad')
+                  )
+                ))
+              : h('p', { class: 'text-muted small mb-0 mt-2', text: 'No se detectan estudiantes con ausentismo reiterado en el rango evaluado.' })
+          )
+        )
+      )
+    )
+  );
+
+  m.append(
+    h('h2', { class: 'h5 fw-bold text-primary-inst mb-3', text: 'Comunicados recientes' }),
+    h('div', { class: 'row g-3 mb-4' }, comunicadosRol().slice(0, 3).map(c => h('div', { class: 'col-md-4' }, tarjetaCom(c)))),
+    h('h2', { class: 'h5 fw-bold text-primary-inst mb-3', text: 'Accesos directos' }),
+    h('div', { class: 'd-flex flex-wrap gap-2' }, MODS.filter(([k]) => k !== 'inicio' && puedeAcceder(k)).map(([k, t]) =>
+      h('button', { class: 'btn btn-outline-primary btn-sm', type: 'button', onclick: () => navegarA(k) }, ico(k), h('span', { class: 'ms-1', text: t }))
+    ))
+  );
+}
+
+const tarjetaCom = c => h('article', { class: 'card border-0 shadow-sm h-100' },
+  h('div', { class: 'card-body d-flex flex-column' },
+    h('div', { class: 'mb-2' }, badge('Comunicado', 'azul')),
+    h('h3', { class: 'h6 fw-bold', text: c.titulo }),
+    h('small', { class: 'text-muted mb-2', text: fd(c.fecha) + (c.responsable ? ' · ' + c.responsable : '') }),
+    h('p', { class: 'small text-secondary mb-0 flex-grow-1', style: 'white-space:pre-wrap', text: c.contenido })
+  )
+);
+
+/* ---------- Matrículas, filtros y nueva matrícula ---------- */
 function filtrarEstudiantes() {
   const q = norm($('#busq').value.trim());
   return estudiantesDB.filter(e => (!F.grado || e.grado == F.grado) && (!F.seccion || e.seccion === F.seccion) && (!F.estado || e.estado === F.estado) && (!q || norm(e.nombres + ' ' + e.apellidos + ' ' + e.dni).includes(q)));
 }
+
 function renderMatriculas() {
   const cambia = (k, v) => { F[k] = v; pag = 1; pintarTabla(); };
-  $('#main').append(h('div', {class:'fil'},
-    campo('fg', 'Grado', sel('fg', [['', 'Todos'], ...[1,2,3,4,5].map(g => [g, GR(g)])], F.grado, v => cambia('grado', v))),
-    campo('fs', 'Sección', sel('fs', [['', 'Todas'], ...SECS.map(s => [s, s])], F.seccion, v => cambia('seccion', v))),
-    campo('fe', 'Estado', sel('fe', [['', 'Todos'], ['Matriculado','Matriculado'], ['Retirado','Retirado']], F.estado, v => cambia('estado', v))),
-    h('button', {class:'btn sec', type:'button', onclick:() => { F.grado = F.seccion = F.estado = ''; $('#busq').value = ''; pag = 1; pintar(); }, text:'Limpiar filtros'}),
-    h('button', {class:'btn', type:'button', onclick:exportarCSV, text:'Exportar CSV'})), h('div', {id:'res'}));
+  $('#main').append(
+    h('div', { class: 'card border-0 shadow-sm p-3 mb-3' },
+      h('div', { class: 'd-flex flex-wrap gap-3 align-items-end' },
+        campo('fg', 'Grado', sel('fg', [['', 'Todos'], ...[1,2,3,4,5].map(g => [g, GR(g)])], F.grado, v => cambia('grado', v))),
+        campo('fs', 'Sección', sel('fs', [['', 'Todas'], ...SECS.map(s => [s, s])], F.seccion, v => cambia('seccion', v))),
+        campo('fe', 'Estado', sel('fe', [['', 'Todos'], ['Matriculado','Matriculado'], ['Retirado','Retirado']], F.estado, v => cambia('estado', v))),
+        h('button', { class: 'btn btn-outline-secondary btn-sm', type: 'button', onclick: () => { F.grado = F.seccion = F.estado = ''; $('#busq').value = ''; pag = 1; pintar(); } }, h('i', { class: 'bi bi-eraser me-1' }), 'Limpiar'),
+        h('button', { class: 'btn btn-success btn-sm ms-auto', type: 'button', onclick: exportarCSV }, h('i', { class: 'bi bi-filetype-csv me-1' }), 'Exportar CSV')
+      )
+    ),
+    h('div', { id: 'res' })
+  );
   pintarTabla();
 }
+
 function pintarTabla() {
   const lista = filtrarEstudiantes(), tot = lista.length, pags = Math.max(1, Math.ceil(tot / PAGINA));
-  pag = Math.min(Math.max(1, pag), pags); // nunca fuera de rango
+  pag = Math.min(Math.max(1, pag), pags);
   const ini = (pag - 1) * PAGINA, vis = lista.slice(ini, ini + PAGINA), res = $('#res');
-  res.replaceChildren(tot ? tabla(['DNI','Apellidos y nombres','Grado','Sección','Estado','Tutor','Acción'], vis.map(e => [e.dni, nombreEst(e), GR(e.grado), e.seccion, bEstado(e.estado), e.tutor, h('button', {class:'btn sm sec', type:'button', 'aria-label':'Ver ficha de ' + nombreEst(e), onclick:() => verFicha(e), text:'Ver ficha'})])) : vacio('No hay estudiantes que coincidan con los filtros.'),
-    h('div', {class:'pg'}, h('span', {text: tot ? `Mostrando ${ini + 1}–${ini + vis.length} de ${tot} estudiantes de demostración` : 'Mostrando 0 de 0 estudiantes'}),
-      h('div', {class:'row'}, h('button', {class:'btn sec', type:'button', disabled:pag <= 1, onclick:() => { pag--; pintarTabla(); }, text:'Anterior'}), h('span', {text:`Página ${pag} de ${pags}`}), h('button', {class:'btn sec', type:'button', disabled:pag >= pags, onclick:() => { pag++; pintarTabla(); }, text:'Siguiente'}))));
+
+  res.replaceChildren(
+    tot ? tabla(
+      ['DNI', 'Apellidos y nombres', 'Grado', 'Sección', 'Estado', 'Apoderado', 'Acción'],
+      vis.map(e => [
+        h('code', { text: e.dni }),
+        h('strong', { text: nombreEst(e) }),
+        GR(e.grado),
+        e.seccion,
+        bEstado(e.estado),
+        e.tutor,
+        h('button', { class: 'btn btn-sm btn-outline-primary', type: 'button', 'aria-label': 'Ver ficha de ' + nombreEst(e), onclick: () => verFicha(e) }, h('i', { class: 'bi bi-eye me-1' }), 'Ficha')
+      ])
+    ) : vacio('No hay estudiantes que coincidan con los filtros.'),
+    h('div', { class: 'd-flex flex-wrap justify-content-between align-items-center gap-2 mt-3 small text-muted' },
+      h('span', { text: tot ? `Mostrando ${ini + 1}–${ini + vis.length} de ${tot} estudiantes` : 'Mostrando 0 de 0 estudiantes' }),
+      h('div', { class: 'btn-group btn-group-sm' },
+        h('button', { class: 'btn btn-outline-secondary', type: 'button', disabled: pag <= 1, onclick: () => { pag--; pintarTabla(); }, text: '« Anterior' }),
+        h('span', { class: 'btn btn-light disabled fw-semibold', text: `Página ${pag} de ${pags}` }),
+        h('button', { class: 'btn btn-outline-secondary', type: 'button', disabled: pag >= pags, onclick: () => { pag++; pintarTabla(); }, text: 'Siguiente »' })
+      )
+    )
+  );
 }
+
+function abrirModalNuevaMatricula() {
+  if (sesion.rol !== 'ADMINISTRATIVO') return;
+  const form = h('form', { class: 'd-grid gap-3', novalidate: true, onsubmit: ev => {
+    ev.preventDefault();
+    const dni = $('#mDni').value.trim(), nom = $('#mNom').value.trim(), ape = $('#mApe').value.trim(), tut = $('#mTut').value.trim();
+    const g = +$('#mGra').value, sec = $('#mSec').value;
+    if (!/^\d{8}$/.test(dni) || !nom || !ape || !tut) {
+      return showToast('Verifica DNI (8 dígitos), nombres, apellidos y apoderado.', 'error');
+    }
+    if (estudiantesDB.some(e => e.dni === dni)) {
+      return showToast('Ya existe un estudiante registrado con ese DNI.', 'error');
+    }
+    const nuevo = {
+      id: 'E' + String(estudiantesDB.length + 1).padStart(3, '0'),
+      dni, nombres: nom, apellidos: ape, grado: g, seccion: sec, estado: 'Matriculado', tutor: tut
+    };
+    estudiantesDB.unshift(nuevo);
+    cerrarModal();
+    showToast('Estudiante ' + nombreEst(nuevo) + ' matriculado correctamente.', 'ok');
+    pintar();
+  }},
+    h('div', { class: 'row g-2' },
+      h('div', { class: 'col-md-4' }, campo('mDni', 'DNI (8 dígitos)', h('input', { id: 'mDni', class: 'form-control form-control-sm', maxlength: 8, required: true }))),
+      h('div', { class: 'col-md-4' }, campo('mGra', 'Grado', sel('mGra', [1,2,3,4,5].map(x => [x, GR(x)]), 1, () => {}))),
+      h('div', { class: 'col-md-4' }, campo('mSec', 'Sección', sel('mSec', SECS.map(s => [s, s]), 'A', () => {})))
+    ),
+    h('div', { class: 'row g-2' },
+      h('div', { class: 'col-md-6' }, campo('mApe', 'Apellidos', h('input', { id: 'mApe', class: 'form-control form-control-sm', required: true }))),
+      h('div', { class: 'col-md-6' }, campo('mNom', 'Nombres', h('input', { id: 'mNom', class: 'form-control form-control-sm', required: true })))
+    ),
+    campo('mTut', 'Apoderado titular', h('input', { id: 'mTut', class: 'form-control form-control-sm', required: true })),
+    h('div', { class: 'd-flex justify-content-end gap-2 mt-2' },
+      h('button', { class: 'btn btn-outline-secondary btn-sm', type: 'button', onclick: cerrarModal, text: 'Cancelar' }),
+      h('button', { class: 'btn btn-inst btn-sm', type: 'submit', text: 'Registrar matrícula' })
+    )
+  );
+  abrirModal('Nueva matrícula de estudiante', form);
+}
+
 function verFicha(e) {
-  abrirModal('Ficha del estudiante', h('dl', {}, ...[['DNI', e.dni], ['Nombres', e.nombres], ['Apellidos', e.apellidos], ['Grado y sección', GR(e.grado) + ' · ' + e.seccion], ['Estado', e.estado], ['Apoderado', e.tutor], ['Asistencia', pctAsist([e.id])], ['Evaluación', 'Por competencias · AD / A / B / C']].flatMap(([k, v]) => [h('dt', {text:k}), h('dd', {text:v})])));
+  abrirModal('Ficha integral del estudiante',
+    h('div', { class: 'd-grid gap-2' },
+      h('div', { class: 'p-3 bg-light rounded-3 d-flex justify-content-between align-items-center' },
+        h('div', {}, h('strong', { class: 'd-block fs-6', text: nombreEst(e) }), h('small', { class: 'text-muted', text: 'Código: ' + e.id + ' · DNI: ' + e.dni })),
+        bEstado(e.estado)
+      ),
+      h('dl', { class: 'mt-2' }, ...[
+        ['Grado y sección', GR(e.grado) + ' · Sección «' + e.seccion + '»'],
+        ['Apoderado', e.tutor],
+        ['Asistencia registrada', pctAsist([e.id])],
+        ['Enfoque evaluativo', 'Por competencias (AD / A / B / C)']
+      ].flatMap(([k, v]) => [h('dt', { text: k }), h('dd', { text: v })]))
+    )
+  );
 }
-function exportarCSV() { // exporta TODOS los resultados filtrados
+
+function exportarCSV() {
   if (!puedeAcceder('matriculas')) return;
   const q = v => '"' + String(v).replace(/"/g, '""') + '"';
   const filas = [['DNI','Apellidos','Nombres','Grado','Sección','Estado','Tutor'], ...filtrarEstudiantes().map(e => [e.dni, e.apellidos, e.nombres, GR(e.grado), e.seccion, e.estado, e.tutor])];
-  const url = URL.createObjectURL(new Blob(['\ufeff' + filas.map(f => f.map(q).join(',')).join('\r\n')], {type:'text/csv;charset=utf-8'}));
-  const a = h('a', {href:url, download:'estudiantes.csv'}); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 500);
+  const url = URL.createObjectURL(new Blob(['\ufeff' + filas.map(f => f.map(q).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+  const a = h('a', { href: url, download: 'SIA-Net_estudiantes.csv' });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 500);
   showToast('CSV exportado (' + (filas.length - 1) + ' registros).', 'ok');
 }
 
 /* ---------- Docentes ---------- */
 function renderDocentes() {
   const q = norm($('#busq').value.trim()), l = docentesDB.filter(d => !q || norm(d.nombres + ' ' + d.apellidos + ' ' + d.especialidad).includes(q));
-  $('#main').append(l.length ? tabla(['ID','Docente','Especialidad','Aulas asignadas'], l.map(d => [d.id, d.nombres + ' ' + d.apellidos, d.especialidad, d.aulas.map(a => a.replace(/^(\d)/, '$1.º ')).join(', ')])) : vacio('No se encontraron docentes.'));
+  $('#main').append(l.length ? tabla(
+    ['ID', 'Docente', 'Especialidad', 'Aulas asignadas'],
+    l.map(d => [h('code', { text: d.id }), h('strong', { text: d.nombres + ' ' + d.apellidos }), d.especialidad, d.aulas.map(a => badge(a.replace(/^(\d)/, '$1.º '), 'azul'))])
+  ) : vacio('No se encontraron docentes.'));
 }
 
-/* ---------- Asistencias (borrador => guardado simulado en asistenciasDB) ---------- */
-function cambiarSeleccion(fn) { if (B.sucio && !confirm('Tienes cambios sin guardar. ¿Descartarlos?')) { pintar(); return; } fn(); B = {clave:'', d:{}, sucio:false, inv:new Set()}; pintar(); }
-function renderAsistencias() {
-  const adm = sesion.rol === 'ADMINISTRATIVO', g = adm ? +A.g : 3, s = adm ? A.s : '3A'.slice(1), lista = aulaDe(g, s), clave = g + s + '|' + A.fecha;
-  if (B.clave !== clave) { B = {clave, d:{}, sucio:false, inv:new Set()}; lista.forEach(e => { const r = asistenciasDB.find(a => a.estudianteId === e.id && a.fecha === A.fecha); B.d[e.id] = r ? r.estado : 'Presente'; }); }
-  const q = norm($('#busq').value.trim()), vis = lista.filter(e => !q || norm(nombreEst(e) + ' ' + e.dni).includes(q)), guardada = asistenciasDB.some(a => a.fecha === A.fecha && lista.some(e => e.id === a.estudianteId));
-  $('#main').append(h('div', {class:'fil'},
-    campo('afecha', 'Fecha', h('input', {id:'afecha', type:'date', value:A.fecha, onchange:e => e.target.value ? cambiarSeleccion(() => A.fecha = e.target.value) : pintar()})),
-    adm ? campo('ag', 'Grado', sel('ag', [1,2,3,4,5].map(x => [x, GR(x)]), A.g, v => cambiarSeleccion(() => A.g = +v))) : null,
-    adm ? campo('as', 'Sección', sel('as', SECS.map(x => [x, x]), A.s, v => cambiarSeleccion(() => A.s = v))) : h('div', {class:'campo'}, h('label', {text:'Aula'}), badge('3.º A (fija)', 'azul')),
-    h('button', {class:'btn sec', type:'button', onclick:() => { lista.forEach(e => B.d[e.id] = 'Presente'); B.sucio = true; pintar(); }, text:'Marcar todos presentes'}),
-    h('button', {class:'btn', type:'button', onclick:() => guardarAsistencia(g, s), text:'Guardar asistencia'})),
-    h('p', {class:'', text:(guardada ? 'Hay asistencia guardada para esta fecha.' : 'Aún no hay asistencia guardada para esta fecha.') + (B.sucio ? ' Tienes cambios sin guardar.' : ''), style:'color:var(--mu)'}),
-    vis.length ? tabla(['DNI','Estudiante','Asistencia'], vis.map(e => [e.dni, nombreEst(e), botonesAsistencia(e)])) : vacio('No hay alumnos para mostrar.'));
+/* ---------- Asistencias ---------- */
+function cambiarSeleccion(fn) {
+  if (B.sucio && !confirm('Tienes cambios sin guardar. ¿Descartarlos?')) { pintar(); return; }
+  fn();
+  B = { clave: '', d: {}, sucio: false, inv: new Set() };
+  pintar();
 }
+
+function renderAsistencias() {
+  const adm = sesion.rol === 'ADMINISTRATIVO', g = adm ? +A.g : 3, s = adm ? A.s : 'A', lista = aulaDe(g, s), clave = g + s + '|' + A.fecha;
+  if (B.clave !== clave) {
+    B = { clave, d: {}, sucio: false, inv: new Set() };
+    lista.forEach(e => {
+      const r = asistenciasDB.find(a => a.estudianteId === e.id && a.fecha === A.fecha);
+      B.d[e.id] = r ? r.estado : 'Presente';
+    });
+  }
+  const q = norm($('#busq').value.trim()), vis = lista.filter(e => !q || norm(nombreEst(e) + ' ' + e.dni).includes(q));
+  const guardada = asistenciasDB.some(a => a.fecha === A.fecha && lista.some(e => e.id === a.estudianteId));
+
+  $('#main').append(
+    h('div', { class: 'card border-0 shadow-sm p-3 mb-3' },
+      h('div', { class: 'd-flex flex-wrap gap-3 align-items-end' },
+        campo('afecha', 'Fecha', h('input', { id: 'afecha', class: 'form-control form-control-sm', type: 'date', value: A.fecha, onchange: e => e.target.value ? cambiarSeleccion(() => A.fecha = e.target.value) : pintar() })),
+        adm ? campo('ag', 'Grado', sel('ag', [1,2,3,4,5].map(x => [x, GR(x)]), A.g, v => cambiarSeleccion(() => A.g = +v))) : null,
+        adm ? campo('as', 'Sección', sel('as', SECS.map(x => [x, x]), A.s, v => cambiarSeleccion(() => A.s = v))) : h('div', {}, h('label', { class: 'form-label small fw-semibold text-muted d-block mb-1', text: 'Aula' }), badge('3.º A (Asignada)', 'azul')),
+        h('button', { class: 'btn btn-outline-success btn-sm', type: 'button', onclick: () => { lista.forEach(e => B.d[e.id] = 'Presente'); B.sucio = true; pintar(); } }, h('i', { class: 'bi bi-check-all me-1' }), 'Todos presentes'),
+        h('button', { class: 'btn btn-inst btn-sm ms-auto', type: 'button', onclick: () => guardarAsistencia(g, s) }, h('i', { class: 'bi bi-save me-1' }), 'Guardar asistencia')
+      )
+    ),
+    h('p', { class: 'small text-muted mb-2', text: (guardada ? '✔ Asistencia registrada para esta fecha.' : 'ℹ Aún no hay asistencia guardada para esta fecha.') + (B.sucio ? ' (Cambios pendientes por guardar)' : '') }),
+    vis.length ? tabla(['DNI', 'Estudiante', 'Estado de asistencia'], vis.map(e => [h('code', { text: e.dni }), h('strong', { text: nombreEst(e) }), botonesAsistencia(e)])) : vacio('No hay alumnos para mostrar.')
+  );
+}
+
 function guardarAsistencia(g, s) {
   if (!puedeAcceder('asistencias') || (sesion.rol === 'DOCENTE' && !(sesion.aulas || []).includes('3A'))) return showToast('No autorizado para modificar asistencias.', 'error');
-  aulaDe(g, s).forEach(e => { const r = asistenciasDB.find(a => a.estudianteId === e.id && a.fecha === A.fecha); // upsert: sin duplicados
-    if (r) r.estado = B.d[e.id]; else asistenciasDB.push({id:'A' + asistenciasDB.length + '_' + Date.now(), estudianteId:e.id, fecha:A.fecha, estado:B.d[e.id]}); });
-  B.sucio = false; showToast('Asistencia guardada para el ' + fd(A.fecha) + '.', 'ok'); pintar();
+  aulaDe(g, s).forEach(e => {
+    const r = asistenciasDB.find(a => a.estudianteId === e.id && a.fecha === A.fecha);
+    if (r) r.estado = B.d[e.id];
+    else asistenciasDB.push({ id: 'A' + asistenciasDB.length + '_' + Date.now(), estudianteId: e.id, fecha: A.fecha, estado: B.d[e.id] });
+  });
+  B.sucio = false;
+  showToast('Asistencia guardada para el ' + fd(A.fecha) + '.', 'ok');
+  pintar();
 }
 
 /* ---------- Calificaciones ---------- */
-/* Evaluaciones por competencia; no se promedian niveles literales. */
 function renderCalificaciones() { renderBoleta(); }
+
 /* ---------- Justificaciones ---------- */
 function renderJustificaciones() {
   const m = $('#main'), adm = sesion.rol === 'ADMINISTRATIVO', q = norm($('#busq').value.trim());
-  let l = justificacionesDB.filter(j => adm || j.estudianteId === sesion.estId); // el apoderado solo ve las de su estudiante
+  let l = justificacionesDB.filter(j => adm || j.estudianteId === sesion.estId);
   l = l.filter(j => (!JF || j.estado === JF) && (!q || norm(nombreEst(estPorId(j.estudianteId)) + ' ' + j.motivo).includes(q)));
-  if (!adm) m.append(h('form', {class:'card fil', novalidate:true, onsubmit:crearJustificacion},
-    campo('jfecha', 'Fecha de inasistencia', h('input', {id:'jfecha', type:'date', value:hoy(), required:true})),
-    campo('jmot', 'Motivo (obligatorio)', h('textarea', {id:'jmot', rows:2, required:true, style:'min-width:240px'})), h('button', {class:'btn', type:'submit', text:'Crear solicitud'})));
-  else m.append(h('div', {class:'fil'}, campo('jf', 'Estado', sel('jf', [['', 'Todos'], ['Pendiente','Pendiente'], ['Aprobada','Aprobada'], ['Rechazada','Rechazada']], JF, v => { JF = v; pintar(); }))));
-  m.append(l.length ? tabla(['Estudiante','Grado','Fecha','Motivo','Estado', adm ? 'Acciones' : ''].filter(Boolean), l.map(j => { const e = estPorId(j.estudianteId);
-    return [nombreEst(e), GR(e.grado) + ' ' + e.seccion, fd(j.fecha), j.motivo, bEstado(j.estado), ...(adm ? [j.estado === 'Pendiente' ? h('div', {class:'row'}, h('button', {class:'btn sm', type:'button', 'aria-label':'Aprobar solicitud de ' + nombreEst(e), onclick:() => resolverJust(j.id, 'Aprobada'), text:'Aprobar'}), h('button', {class:'btn sm bad', type:'button', 'aria-label':'Rechazar solicitud de ' + nombreEst(e), onclick:() => resolverJust(j.id, 'Rechazada'), text:'Rechazar'})) : '—'] : [])]; })) : vacio('No hay solicitudes para mostrar.'));
+
+  if (!adm) {
+    m.append(h('form', { class: 'card border-0 shadow-sm p-3 mb-3', novalidate: true, onsubmit: crearJustificacion },
+      h('div', { class: 'row g-3 align-items-end' },
+        h('div', { class: 'col-md-3' }, campo('jfecha', 'Fecha de inasistencia', h('input', { id: 'jfecha', class: 'form-control form-control-sm', type: 'date', value: hoy(), required: true }))),
+        h('div', { class: 'col-md-7' }, campo('jmot', 'Motivo de justificación (obligatorio)', h('input', { id: 'jmot', class: 'form-control form-control-sm', type: 'text', placeholder: 'Ej. Atención médica en posta de salud...', required: true }))),
+        h('div', { class: 'col-md-2 d-grid' }, h('button', { class: 'btn btn-inst btn-sm', type: 'submit', text: 'Enviar solicitud' }))
+      )
+    ));
+  } else {
+    m.append(h('div', { class: 'card border-0 shadow-sm p-3 mb-3 d-flex flex-row align-items-end gap-3' },
+      campo('jf', 'Filtrar por estado', sel('jf', [['', 'Todos'], ['Pendiente','Pendiente'], ['Aprobada','Aprobada'], ['Rechazada','Rechazada']], JF, v => { JF = v; pintar(); }))
+    ));
+  }
+
+  m.append(l.length ? tabla(
+    ['Estudiante', 'Grado', 'Fecha', 'Motivo', 'Estado', adm ? 'Acciones' : ''].filter(Boolean),
+    l.map(j => {
+      const e = estPorId(j.estudianteId);
+      return [
+        h('strong', { text: nombreEst(e) }),
+        GR(e.grado) + ' ' + e.seccion,
+        fd(j.fecha),
+        j.motivo,
+        bEstado(j.estado),
+        ...(adm ? [j.estado === 'Pendiente'
+          ? h('div', { class: 'btn-group btn-group-sm' },
+              h('button', { class: 'btn btn-success', type: 'button', 'aria-label': 'Aprobar solicitud de ' + nombreEst(e), onclick: () => resolverJust(j.id, 'Aprobada'), text: 'Aprobar' }),
+              h('button', { class: 'btn btn-danger', type: 'button', 'aria-label': 'Rechazar solicitud de ' + nombreEst(e), onclick: () => resolverJust(j.id, 'Rechazada'), text: 'Rechazar' })
+            )
+          : '—'] : [])
+      ];
+    })
+  ) : vacio('No hay solicitudes de justificación para mostrar.'));
 }
+
 function crearJustificacion(ev) {
-  ev.preventDefault(); if (!puedeAcceder('justificaciones') || sesion.rol !== 'APODERADO') return;
+  ev.preventDefault();
+  if (!puedeAcceder('justificaciones') || sesion.rol !== 'APODERADO') return;
   const f = $('#jfecha'), mo = $('#jmot'), okF = !!f.value, okM = !!mo.value.trim();
-  f.classList.toggle('inv', !okF); mo.classList.toggle('inv', !okM);
+  f.classList.toggle('is-invalid', !okF);
+  mo.classList.toggle('is-invalid', !okM);
   if (!okF || !okM) { (okF ? mo : f).focus(); return showToast('Completa la fecha y el motivo.', 'error'); }
-  justificacionesDB.push({id:'J' + (justificacionesDB.length + 1), estudianteId:sesion.estId, fecha:f.value, motivo:mo.value.trim(), estado:'Pendiente'});
-  showToast('Solicitud enviada (Pendiente).', 'ok'); pintar();
+  justificacionesDB.unshift({ id: 'J' + (justificacionesDB.length + 1), estudianteId: sesion.estId, fecha: f.value, motivo: mo.value.trim(), estado: 'Pendiente' });
+  showToast('Solicitud enviada (Pendiente de revisión).', 'ok');
+  pintar();
 }
+
 function resolverJust(id, estado) {
   const j = justificacionesDB.find(x => x.id === id);
   if (!puedeAcceder('justificaciones') || sesion.rol !== 'ADMINISTRATIVO' || !j || j.estado !== 'Pendiente') return showToast('Acción no permitida.', 'error');
-  j.estado = estado; showToast('Solicitud ' + estado.toLowerCase() + '.', estado === 'Aprobada' ? 'ok' : 'info'); pintar();
+  j.estado = estado;
+  showToast('Solicitud ' + estado.toLowerCase() + '.', estado === 'Aprobada' ? 'ok' : 'info');
+  pintar();
+}
+
+/* ---------- Conducta y Observaciones ---------- */
+function renderConducta() {
+  const m = $('#main'), ap = sesion.rol === 'APODERADO', q = norm($('#busq').value.trim());
+  if (ap) m.append(selectorHijos());
+
+  if (!ap) {
+    const listaAula = sesion.rol === 'DOCENTE' ? aulaDe(3, 'A') : estudiantesDB.filter(e => e.estado === 'Matriculado').slice(0, 45);
+    m.append(h('form', { class: 'card border-0 shadow-sm p-3 mb-3', novalidate: true, onsubmit: ev => {
+      ev.preventDefault();
+      const estId = $('#kEst').value, tipo = $('#kTipo').value, desc = $('#kDesc').value.trim();
+      if (!desc) return showToast('Ingresa la descripción del registro.', 'error');
+      conductaDB.unshift({ id: 'K' + (conductaDB.length + 1), estudianteId: estId, fecha: hoy(), tipo, descripcion: desc, autor: sesion.nombre });
+      showToast('Registro de conducta guardado.', 'ok');
+      pintar();
+    }},
+      h('div', { class: 'row g-2 align-items-end' },
+        h('div', { class: 'col-md-4' }, campo('kEst', 'Estudiante', sel('kEst', listaAula.map(e => [e.id, `${nombreEst(e)} (${e.grado}.º ${e.seccion})`]), listaAula[0]?.id || '', () => {}))),
+        h('div', { class: 'col-md-2' }, campo('kTipo', 'Tipo', sel('kTipo', [['Mérito','Mérito'], ['Observación','Observación'], ['Demérito','Demérito']], 'Mérito', () => {}))),
+        h('div', { class: 'col-md-4' }, campo('kDesc', 'Descripción', h('input', { id: 'kDesc', class: 'form-control form-control-sm', placeholder: 'Detalle de conducta o reconocimiento...', required: true }))),
+        h('div', { class: 'col-md-2 d-grid' }, h('button', { class: 'btn btn-inst btn-sm', type: 'submit', text: 'Registrar' }))
+      )
+    ));
+  }
+
+  const l = conductaDB.filter(c => {
+    const e = estPorId(c.estudianteId);
+    if (!e) return false;
+    if (ap && c.estudianteId !== sesion.estId) return false;
+    return !q || norm(nombreEst(e) + ' ' + c.descripcion + ' ' + c.tipo).includes(q);
+  });
+
+  m.append(l.length ? tabla(
+    ['Fecha', 'Estudiante', 'Grado', 'Tipo', 'Descripción', 'Registrado por'],
+    l.map(c => {
+      const e = estPorId(c.estudianteId);
+      return [fd(c.fecha), h('strong', { text: nombreEst(e) }), GR(e.grado) + ' ' + e.seccion, bEstado(c.tipo), c.descripcion, c.autor];
+    })
+  ) : vacio('No hay registros de conducta para mostrar.'));
 }
 
 /* ---------- Comunicados ---------- */
 function renderComunicados() {
   const m = $('#main'), q = norm($('#busq').value.trim()), l = comunicadosRol().filter(c => !q || norm(c.titulo + ' ' + c.contenido).includes(q));
-  if (nivel('comunicados') === 'crear') m.append(h('form', {class:'card', style:'margin-bottom:16px;display:grid;gap:10px', novalidate:true, onsubmit:crearComunicado},
-    h('h2', {text:'Nuevo comunicado', style:'font-size:1.1rem'}), campo('ct', 'Título', h('input', {id:'ct', required:true})), campo('cco', 'Contenido', h('textarea', {id:'cco', rows:3, required:true})),
-    h('fieldset', {id:'cdest'}, h('legend', {text:'Destinatarios'}), ['ADMINISTRATIVO','DOCENTE','APODERADO'].map(r => h('label', {style:'margin-right:14px'}, h('input', {type:'checkbox', value:r, checked:true}), ' ' + r))),
-    h('div', {}, h('button', {class:'btn', type:'submit', text:'Publicar comunicado'}))));
-  m.append(h('p', {text:'Comunicados de demostración: fechas, responsables y actividades son ficticios.', style:'color:var(--mu)'}), l.length ? h('div', {class:'cards'}, l.map(tarjetaCom)) : vacio('No hay comunicados para mostrar.'));
-}
-function crearComunicado(ev) {
-  ev.preventDefault(); if (nivel('comunicados') !== 'crear') return showToast('No autorizado.', 'error');
-  const t = $('#ct'), c = $('#cco'), roles = [...document.querySelectorAll('#cdest input:checked')].map(i => i.value);
-  t.classList.toggle('inv', !t.value.trim()); c.classList.toggle('inv', !c.value.trim());
-  if (!t.value.trim() || !c.value.trim() || !roles.length) return showToast('Completa título, contenido y al menos un destinatario.', 'error');
-  comunicadosDB.push({id:'C' + (comunicadosDB.length + 1), titulo:t.value.trim(), contenido:c.value.trim(), fecha:hoy(), responsable:'Administrativo de demostración', roles});
-  showToast('Comunicado publicado.', 'ok'); pintar();
+  if (nivel('comunicados') === 'crear') {
+    m.append(h('form', { class: 'card border-0 shadow-sm p-3 mb-4 d-grid gap-3', novalidate: true, onsubmit: crearComunicado },
+      h('h2', { class: 'h6 fw-bold text-primary-inst mb-0', text: 'Publicar nuevo comunicado institucional' }),
+      campo('ct', 'Título', h('input', { id: 'ct', class: 'form-control form-control-sm', required: true })),
+      campo('cco', 'Contenido', h('textarea', { id: 'cco', class: 'form-control form-control-sm', rows: 3, required: true })),
+      h('fieldset', { id: 'cdest' },
+        h('legend', { class: 'form-label small fw-semibold text-muted', text: 'Destinatarios' }),
+        ['ADMINISTRATIVO','DOCENTE','APODERADO'].map(r => h('div', { class: 'form-check form-check-inline' },
+          h('input', { class: 'form-check-input', id: 'chk_' + r, type: 'checkbox', value: r, checked: true }),
+          h('label', { class: 'form-check-label small', for: 'chk_' + r, text: r })
+        ))
+      ),
+      h('div', {}, h('button', { class: 'btn btn-inst btn-sm', type: 'submit', text: 'Publicar comunicado' }))
+    ));
+  }
+  m.append(
+    h('p', { class: 'small text-muted', text: 'Comunicados de demostración: fechas, responsables y actividades son ficticios.' }),
+    l.length ? h('div', { class: 'row g-3' }, l.map(c => h('div', { class: 'col-md-4' }, tarjetaCom(c)))) : vacio('No hay comunicados para mostrar.')
+  );
 }
 
-/* ---------- Campana (comunicados por rol, leídos en memoria) ---------- */
+function crearComunicado(ev) {
+  ev.preventDefault();
+  if (nivel('comunicados') !== 'crear') return showToast('No autorizado.', 'error');
+  const t = $('#ct'), c = $('#cco'), roles = [...document.querySelectorAll('#cdest input:checked')].map(i => i.value);
+  t.classList.toggle('is-invalid', !t.value.trim());
+  c.classList.toggle('is-invalid', !c.value.trim());
+  if (!t.value.trim() || !c.value.trim() || !roles.length) return showToast('Completa título, contenido y al menos un destinatario.', 'error');
+  comunicadosDB.unshift({ id: 'C' + (comunicadosDB.length + 1), titulo: t.value.trim(), contenido: c.value.trim(), fecha: hoy(), responsable: sesion.nombre, roles });
+  showToast('Comunicado publicado.', 'ok');
+  pintar();
+}
+
+/* ---------- Campana de notificaciones ---------- */
 const kLeido = c => sesion.rol + '|' + c.id;
 function actualizarCampana() {
-  const n = comunicadosRol().filter(c => !leidos.has(kLeido(c))).length, b = $('#bellN'); b.hidden = !n; b.textContent = n; $('#bell').setAttribute('aria-label', 'Notificaciones: ' + n + ' sin leer');
+  const n = comunicadosRol().filter(c => !leidos.has(kLeido(c))).length, b = $('#bellN');
+  b.hidden = !n;
+  b.textContent = n;
+  $('#bell').setAttribute('aria-label', 'Notificaciones: ' + n + ' sin leer');
   if (!$('#panelC').hidden) pintarPanel();
 }
+
 function pintarPanel() {
   const l = comunicadosRol();
-  $('#panelC').replaceChildren(h('div', {class:'mh'}, h('h2', {text:'Comunicados', style:'font-size:1rem'}), h('button', {class:'btn sm sec', type:'button', onclick:() => { l.forEach(c => leidos.add(kLeido(c))); actualizarCampana(); }, text:'Marcar todos leídos'})),
-    ...l.map(c => h('div', {style:'border-top:1px solid var(--bd);padding:8px 0'}, h('strong', {text:c.titulo}), ' ', leidos.has(kLeido(c)) ? badge('Leído', 'ok') : badge('Nuevo', 'warn'), h('div', {text:c.contenido, style:'font-size:.85rem;color:var(--mu)'}),
-      leidos.has(kLeido(c)) ? null : h('button', {class:'btn sm sec', type:'button', style:'margin-top:4px', onclick:() => { leidos.add(kLeido(c)); actualizarCampana(); }, text:'Marcar como leído'}))));
+  $('#panelC').replaceChildren(
+    h('div', { class: 'card-body p-3' },
+      h('div', { class: 'd-flex justify-content-between align-items-center mb-2' },
+        h('h2', { class: 'h6 fw-bold mb-0', text: 'Comunicados' }),
+        h('button', { class: 'btn btn-sm btn-link text-decoration-none p-0', type: 'button', onclick: () => { l.forEach(c => leidos.add(kLeido(c))); actualizarCampana(); }, text: 'Marcar todos leídos' })
+      ),
+      ...l.map(c => h('div', { class: 'border-top py-2' },
+        h('div', { class: 'd-flex justify-content-between align-items-start gap-2' },
+          h('strong', { class: 'small', text: c.titulo }),
+          leidos.has(kLeido(c)) ? badge('Leído', 'ok') : badge('Nuevo', 'warn')
+        ),
+        h('div', { class: 'small text-muted mt-1', text: c.contenido }),
+        leidos.has(kLeido(c)) ? null : h('button', { class: 'btn btn-sm btn-outline-primary mt-2 py-0 px-2', type: 'button', onclick: () => { leidos.add(kLeido(c)); actualizarCampana(); }, text: 'Marcar como leído' })
+      ))
+    )
+  );
 }
 function cerrarPanel() { $('#panelC').hidden = true; $('#bell').setAttribute('aria-expanded', 'false'); }
 
-/* ---------- Reportes PDF ----------
-   Generador de PDF mínimo en JS puro (sin librerías, funciona en file://): páginas A4 horizontales,
-   fuente Helvetica (WinAnsi), tabla con cabecera repetida, zebra y numeración de páginas. */
+/* ---------- Generador PDF nativo (A4 horizontal) ---------- */
 function crearPDF(titulo, sub, cab, filas) {
   const W = 842, H = 595, M = 36, FS = 8, LH = 15, ancho = W - 2 * M;
-  const esc = t => String(t).replace(/[–—]/g, '-').replace(/[^\x20-\x7e\xa0-\xff]/g, '?').replace(/[\\()]/g, '\\$&'); // solo latin-1
+  const esc = t => String(t).replace(/[–—]/g, '-').replace(/[^\x20-\x7e\xa0-\xff]/g, '?').replace(/[\\()]/g, '\\$&');
   const esBoleta = cab[1] === 'Competencia';
   const len = cab.map((c, i) => Math.min(40, Math.max(c.length, 4, ...filas.map(f => String(f[i]).length))));
-  const tot = len.reduce((a, b) => a + b, 0), cw = esBoleta ? [120,240,35,35,35,35,270].map(v => v * ancho / 870) : len.map(l => ancho * l / tot), cx = []; let x0 = M; cw.forEach(w => { cx.push(x0); x0 += w; });
+  const tot = len.reduce((a, b) => a + b, 0), cw = esBoleta ? [120,240,35,35,35,35,270].map(v => v * ancho / 870) : len.map(l => ancho * l / tot), cx = [];
+  let x0 = M; cw.forEach(w => { cx.push(x0); x0 += w; });
   const corta = (t, w) => { t = String(t); const m = Math.max(1, Math.floor((w - 6) / (FS * 0.52))); return t.length > m ? t.slice(0, Math.max(1, m - 3)) + '...' : t; };
-  const envolver = (valor,w) => { const max=Math.max(3,Math.floor((w-8)/(FS*.55))), lineas=[]; String(valor).split(/\r?\n/).forEach(parrafo=>{ let linea=''; parrafo.split(/\s+/).forEach(palabra=>{ while(palabra.length>max){ if(linea){lineas.push(linea);linea='';} lineas.push(palabra.slice(0,max));palabra=palabra.slice(max); } if((linea+' '+palabra).trim().length>max){lineas.push(linea);linea=palabra;}else linea=(linea+' '+palabra).trim(); });lineas.push(linea); });return lineas; };
-  const pags = []; let pagina={yTop:H-M-56,filas:[]}, usado=LH;
-  filas.forEach(f=>{const lineas=f.map((v,k)=>envolver(v,cw[k])), alto=Math.max(LH,Math.max(...lineas.map(l=>l.length))*10+8);if(usado+alto>pagina.yTop-M){pags.push(pagina);pagina={yTop:H-M,filas:[]};usado=LH;}pagina.filas.push({lineas,alto});usado+=alto;});pags.push(pagina);
-  const contenidos = pags.map((p, n) => {
-    let s = ''; const txt = (t, x, y, f, sz) => { s += `BT /${f} ${sz} Tf ${x.toFixed(1)} ${y.toFixed(1)} Td (${esc(t)}) Tj ET\n`; };
-    if (n === 0) { txt('SIA-Net - ' + titulo, M, H - M - 10, 'F2', 14); txt('I.E. N.° 86002 «Jorge Basadre Grohmann» · Prototipo académico · Datos ficticios', M, H - M - 48, 'F1', 7); txt(sub, M, H - M - 26, 'F1', 9);
-      txt('Generado: ' + hoy() + ' ' + new Date().toTimeString().slice(0, 5) + ' | Usuario: ' + sesion.nombre + ' (' + sesion.rol + ') | Registros: ' + filas.length, M, H - M - 38, 'F1', 8); }
-    s += `0.12 0.23 0.54 rg ${M} ${p.yTop - LH} ${ancho} ${LH} re f\n1 g\n`; cab.forEach((c, k) => txt(corta(c, cw[k]), cx[k] + 3, p.yTop - LH + 4.5, 'F2', FS)); s += '0 g\n';
-    let cursor=p.yTop-LH;
-    p.filas.forEach((fila,r)=>{const yb=cursor-fila.alto;
-      if(r%2)s += `0.96 0.97 0.99 rg ${M} ${yb} ${ancho} ${fila.alto} re f\n0 g\n`;
-      fila.lineas.forEach((lineas,k)=>lineas.forEach((linea,j)=>txt(linea,cx[k]+3,cursor-11-j*10,'F1',FS)));
-      s += `0.85 0.88 0.92 RG ${M} ${yb} m ${M+ancho} ${yb} l S\n`;cursor=yb;
+  const envolver = (valor, w) => {
+    const max = Math.max(3, Math.floor((w - 8) / (FS * .55))), lineas = [];
+    String(valor).split(/\r?\n/).forEach(parrafo => {
+      let linea = '';
+      parrafo.split(/\s+/).forEach(palabra => {
+        while (palabra.length > max) { if (linea) { lineas.push(linea); linea = ''; } lineas.push(palabra.slice(0, max)); palabra = palabra.slice(max); }
+        if ((linea + ' ' + palabra).trim().length > max) { lineas.push(linea); linea = palabra; } else linea = (linea + ' ' + palabra).trim();
+      });
+      lineas.push(linea);
     });
-    txt('Página ' + (n + 1) + ' de ' + pags.length, W - M - 70, 20, 'F1', 8); return s;
+    return lineas;
+  };
+  const pags = []; let pagina = { yTop: H - M - 56, filas: [] }, usado = LH;
+  filas.forEach(f => {
+    const lineas = f.map((v, k) => envolver(v, cw[k])), alto = Math.max(LH, Math.max(...lineas.map(l => l.length)) * 10 + 8);
+    if (usado + alto > pagina.yTop - M) { pags.push(pagina); pagina = { yTop: H - M, filas: [] }; usado = LH; }
+    pagina.filas.push({ lineas, alto }); usado += alto;
   });
+  pags.push(pagina);
+
+  const contenidos = pags.map((p, n) => {
+    let s = '';
+    const txt = (t, x, y, f, sz) => { s += `BT /${f} ${sz} Tf ${x.toFixed(1)} ${y.toFixed(1)} Td (${esc(t)}) Tj ET\n`; };
+    if (n === 0) {
+      txt('SIA-Net - ' + titulo, M, H - M - 10, 'F2', 14);
+      txt('I.E. N.° 86002 «Jorge Basadre Grohmann» · Prototipo académico · Datos ficticios', M, H - M - 48, 'F1', 7);
+      txt(sub, M, H - M - 26, 'F1', 9);
+      txt('Generado: ' + hoy() + ' ' + new Date().toTimeString().slice(0, 5) + ' | Usuario: ' + sesion.nombre + ' (' + sesion.rol + ') | Registros: ' + filas.length, M, H - M - 38, 'F1', 8);
+    }
+    s += `0.12 0.23 0.54 rg ${M} ${p.yTop - LH} ${ancho} ${LH} re f\n1 g\n`;
+    cab.forEach((c, k) => txt(corta(c, cw[k]), cx[k] + 3, p.yTop - LH + 4.5, 'F2', FS));
+    s += '0 g\n';
+    let cursor = p.yTop - LH;
+    p.filas.forEach((fila, r) => {
+      const yb = cursor - fila.alto;
+      if (r % 2) s += `0.96 0.97 0.99 rg ${M} ${yb} ${ancho} ${fila.alto} re f\n0 g\n`;
+      fila.lineas.forEach((lineas, k) => lineas.forEach((linea, j) => txt(linea, cx[k] + 3, cursor - 11 - j * 10, 'F1', FS)));
+      s += `0.85 0.88 0.92 RG ${M} ${yb} m ${M + ancho} ${yb} l S\n`;
+      cursor = yb;
+    });
+    txt('Página ' + (n + 1) + ' de ' + pags.length, W - M - 70, 20, 'F1', 8);
+    return s;
+  });
+
   const objs = ['<< /Type /Catalog /Pages 2 0 R >>', null, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'], kids = [];
-  contenidos.forEach((c, k) => { const pn = 5 + k * 2; kids.push(pn + ' 0 R');
+  contenidos.forEach((c, k) => {
+    const pn = 5 + k * 2; kids.push(pn + ' 0 R');
     objs[pn - 1] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${pn + 1} 0 R >>`;
-    objs[pn] = `<< /Length ${c.length} >>\nstream\n${c}endstream`; });
+    objs[pn] = `<< /Length ${c.length} >>\nstream\n${c}endstream`;
+  });
   objs[1] = `<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
-  let out = '%PDF-1.4\n'; const off = []; objs.forEach((o, k) => { off.push(out.length); out += `${k + 1} 0 obj\n${o}\nendobj\n`; });
-  const xr = out.length; out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + off.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('') + `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`;
-  const u = new Uint8Array(out.length); for (let k = 0; k < out.length; k++) u[k] = out.charCodeAt(k) & 255; return u; // 1 carácter = 1 byte
+  let out = '%PDF-1.4\n'; const off = [];
+  objs.forEach((o, k) => { off.push(out.length); out += `${k + 1} 0 obj\n${o}\nendobj\n`; });
+  const xr = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + off.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('') + `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`;
+  const u = new Uint8Array(out.length);
+  for (let k = 0; k < out.length; k++) u[k] = out.charCodeAt(k) & 255;
+  return u;
 }
-/* Datos del reporte: Matrículas usa TODOS los resultados filtrados; el resto toma lo que muestra la tabla en pantalla. */
+
 function datosReporte() {
   if (vista === 'horarios') return reporteHorario();
   if (vista === 'calificaciones') return reporteBoleta();
   const tit = MODS.find(x => x[0] === vista)[1];
-  if (vista === 'matriculas') { const q = $('#busq').value.trim(), f = [F.grado && GR(F.grado), F.seccion && 'Sección ' + F.seccion, F.estado, q && 'Búsqueda: ' + q].filter(Boolean);
-    return {tit, sub:'Filtros: ' + (f.join(' · ') || 'ninguno'), cab:['DNI','Apellidos y nombres','Grado','Sección','Estado','Tutor'], filas:filtrarEstudiantes().map(e => [e.dni, nombreEst(e), GR(e.grado), e.seccion, e.estado, e.tutor])}; }
+  if (vista === 'matriculas') {
+    const q = $('#busq').value.trim(), f = [F.grado && GR(F.grado), F.seccion && 'Sección ' + F.seccion, F.estado, q && 'Búsqueda: ' + q].filter(Boolean);
+    return { tit, sub: 'Filtros: ' + (f.join(' · ') || 'ninguno'), cab: ['DNI','Apellidos y nombres','Grado','Sección','Estado','Tutor'], filas: filtrarEstudiantes().map(e => [e.dni, nombreEst(e), GR(e.grado), e.seccion, e.estado, e.tutor]) };
+  }
   const t = $('#main table'); if (!t) return null;
   const cab = [...t.querySelectorAll('thead th')].map(x => x.textContent), skip = cab.map(c => c === 'Acciones' || c === 'Acción');
-  const filas = [...t.querySelectorAll('tbody tr')].map(tr => [...tr.children].map(td => { const elegido=td.querySelector('.attendance button[aria-pressed="true"]'); if(elegido)return elegido.textContent.replace(/^[^ ]+ /,''); const c = td.querySelector('select,input'); return c ? (c.tagName === 'SELECT' ? c.value : (c.value || 'Sin calificar')) : td.textContent; }).filter((_, i) => !skip[i]));
-  const adm = sesion.rol === 'ADMINISTRATIVO', sub = vista === 'asistencias' ? 'Fecha: ' + fd(A.fecha) + ' · Aula: ' + (adm ? GR(A.g) + ' ' + A.s : '3.º A')
-    : vista === 'calificaciones' ? C.curso + ' · ' + C.bim + '.º bimestre · Aula: ' + (adm ? GR(C.g) + ' ' + C.s : '3.º A') : tit;
-  return {tit, sub, cab:cab.filter((_, i) => !skip[i]), filas};
+  const filas = [...t.querySelectorAll('tbody tr')].map(tr => [...tr.children].map(td => {
+    const elegido = td.querySelector('.attendance button[aria-pressed="true"]');
+    if (elegido) return elegido.textContent.replace(/^[^ ]+ /, '');
+    const c = td.querySelector('select,input');
+    return c ? (c.tagName === 'SELECT' ? c.value : (c.value || 'Sin calificar')) : td.textContent;
+  }).filter((_, i) => !skip[i]));
+  const adm = sesion.rol === 'ADMINISTRATIVO', sub = vista === 'asistencias' ? 'Fecha: ' + fd(A.fecha) + ' · Aula: ' + (adm ? GR(A.g) + ' ' + A.s : '3.º A') : tit;
+  return { tit, sub, cab: cab.filter((_, i) => !skip[i]), filas };
 }
+
 function descargarPDF() {
   if (!puedeAcceder(vista)) return showToast('No tienes permiso para generar este reporte.', 'error');
-  const d = datosReporte(); if (!d || !d.filas.length) return showToast('No hay datos en la tabla para generar el reporte.', 'error');
-  const url = URL.createObjectURL(new Blob([crearPDF(d.tit, d.sub, d.cab, d.filas)], {type:'application/pdf'}));
-  const a = h('a', {href:url, download:'SIA-Net_' + vista + '_' + hoy() + '.pdf'}); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  const d = datosReporte();
+  if (!d || !d.filas.length) return showToast('No hay datos en la tabla para generar el reporte.', 'error');
+  const url = URL.createObjectURL(new Blob([crearPDF(d.tit, d.sub, d.cab, d.filas)], { type: 'application/pdf' }));
+  const a = h('a', { href: url, download: 'SIA-Net_' + vista + '_' + hoy() + '.pdf' });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
   showToast('Reporte PDF generado (' + d.filas.length + ' filas).', 'ok');
 }
 
-/* ---------- Sobre la institución ----------
-   Reseña contrastada con el sitio institucional de referencia (consultado el 17/10/2026). Dirección, teléfonos,
-   correo y autoridades NO se muestran: no se verificaron en una fuente institucional accesible. */
+/* ---------- Sobre la institución ---------- */
 function sobreInstitucion() {
-  abrirModal('Sobre la institución', h('div', {class:'sobre'},
-    h('p', {}, h('strong', {text:'I.E. N.° 86002 “Jorge Basadre Grohmann”'}), ' · Nicrupampa, Independencia, Huaraz, Áncash. Ofrece Primaria y Secundaria; esta versión del prototipo cubre solo Secundaria (1.º a 5.º).'),
-    h('p', {text:'La institución se originó el 4 de junio de 1975 mediante la fusión de cinco centros educativos de la zona, en el contexto de la reorganización escolar posterior al sismo de 1970. En 1985 se aprobó oficialmente el nombre del historiador peruano Jorge Basadre Grohmann y en 1992 fue reconocida como Centro de Aplicación del Instituto Superior Pedagógico de Huaraz.'}),
-    h('p', {style:'color:var(--mu);font-size:.85rem', text:'Reseña contrastada con el sitio institucional de referencia, que escribe el apellido como «Grohman». Para contactos y autoridades vigentes, consulta los canales oficiales.'}),
-    h('p', {}, h('a', {href:'https://iejbghz.jimdofree.com/', target:'_blank', rel:'noopener noreferrer', text:'Sitio institucional de referencia (externo)'})),
-    h('p', {style:'color:var(--mu);font-size:.85rem', text:'SIA-Net es un prototipo académico con datos ficticios; no es una plataforma oficial ni cuenta con autorización institucional.'})));
+  abrirModal('Sobre la institución', h('div', { class: 'sobre' },
+    h('div', { class: 'd-flex align-items-center gap-3 mb-3 p-2 bg-light rounded-3' },
+      h('img', { src: LOGO_URL, alt: 'Logo institucional', style: 'width:52px;height:52px;object-fit:contain;', onerror: e => e.target.style.display = 'none' }),
+      h('div', {}, h('strong', { class: 'd-block', text: 'I.E. N.° 86002 “Jorge Basadre Grohmann”' }), h('small', { class: 'text-muted', text: 'Nicrupampa, Independencia, Huaraz, Áncash' }))
+    ),
+    h('p', { text: 'Ofrece los niveles de Primaria y Secundaria; esta versión del prototipo académico cubre Secundaria (1.º a 5.º grado).' }),
+    h('p', { text: 'La institución se originó el 4 de junio de 1975 mediante la fusión de cinco centros educativos de la zona, en el contexto de la reorganización escolar posterior al sismo de 1970. En 1985 se aprobó oficialmente el nombre del historiador peruano Jorge Basadre Grohmann y en 1992 fue reconocida como Centro de Aplicación del Instituto Superior Pedagógico de Huaraz.' }),
+    h('p', {}, h('a', { href: 'https://iejbghz.jimdofree.com/', target: '_blank', rel: 'noopener noreferrer', class: 'btn btn-sm btn-outline-primary', text: 'Visitar sitio institucional de referencia' })),
+    h('p', { class: 'small text-muted mb-0', text: 'SIA-Net es un prototipo académico con datos ficticios; no es una plataforma oficial ni cuenta con autorización institucional.' })
+  ));
 }
 
-/* ---------- Modal, toast, menú móvil ---------- */
+/* ---------- Modal, toast y menú móvil ---------- */
 let modalPrev = null;
 function abrirModal(titulo, cuerpo) {
-  cerrarModal(); modalPrev = document.activeElement;
-  const m = h('div', {class:'modal-bg', id:'modal', onclick:e => { if (e.target === m) cerrarModal(); }}, h('div', {class:'modal', role:'dialog', 'aria-modal':'true', 'aria-labelledby':'mt'},
-    h('div', {class:'mh'}, h('h2', {id:'mt', text:titulo}), h('button', {class:'btn sec', type:'button', 'aria-label':'Cerrar ventana', onclick:() => cerrarModal(), text:'Cerrar ✕'})), cuerpo));
-  document.body.append(m); m.querySelector('button').focus();
+  cerrarModal();
+  modalPrev = document.activeElement;
+  const m = h('div', { class: 'modal-bg', id: 'modal', onclick: e => { if (e.target === m) cerrarModal(); } },
+    h('div', { class: 'modal-card shadow-lg', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'mt' },
+      h('div', { class: 'd-flex justify-content-between align-items-center pb-2 mb-3 border-bottom' },
+        h('h2', { class: 'h5 fw-bold mb-0', id: 'mt', text: titulo }),
+        h('button', { class: 'btn-close', type: 'button', 'aria-label': 'Cerrar ventana', onclick: cerrarModal })
+      ),
+      cuerpo
+    )
+  );
+  document.body.append(m);
+  m.querySelector('button').focus();
 }
-function cerrarModal() { const m = $('#modal'); if (m) { m.remove(); if (modalPrev && modalPrev.isConnected) modalPrev.focus(); modalPrev = null; } }
-function showToast(msg, tipo = 'ok') { const t = h('div', {class:'toast ' + tipo, text:msg}); $('#toasts').append(t); setTimeout(() => t.remove(), 4000); }
+
+function cerrarModal() {
+  const m = $('#modal');
+  if (m) { m.remove(); if (modalPrev && modalPrev.isConnected) modalPrev.focus(); modalPrev = null; }
+}
+
+function showToast(msg, tipo = 'ok') {
+  const cls = tipo === 'error' ? 'text-bg-danger' : tipo === 'info' ? 'text-bg-primary' : 'text-bg-success';
+  const t = h('div', { class: 'toast show align-items-center border-0 ' + cls },
+    h('div', { class: 'd-flex' },
+      h('div', { class: 'toast-body fw-medium', text: msg }),
+      h('button', { type: 'button', class: 'btn-close btn-close-white me-2 m-auto', 'aria-label': 'Cerrar', onclick: () => t.remove() })
+    )
+  );
+  $('#toasts').append(t);
+  setTimeout(() => t.remove(), 4000);
+}
 function cerrarMenu() { $('#side').classList.remove('open'); $('#ov').classList.remove('show'); $('#menuBtn').setAttribute('aria-expanded', 'false'); }
 
-/* ---------- Horarios y boleta de competencias (demostración local) ---------- */
+/* ---------- Horarios y boleta de competencias ---------- */
 const AREAS = {
- 'Desarrollo Personal, Ciudadanía y Cívica':['Construye su identidad','Convive y participa democráticamente en la búsqueda del bien común'],
- 'Ciencias Sociales':['Construye interpretaciones históricas','Gestiona responsablemente el espacio y el ambiente','Gestiona responsablemente los recursos económicos'],
- 'Educación para el Trabajo':['Gestiona proyectos de emprendimiento económico o social'],
- 'Educación Física':['Se desenvuelve de manera autónoma a través de su motricidad','Asume una vida saludable','Interactúa a través de sus habilidades sociomotrices'],
- 'Comunicación':['Se comunica oralmente en su lengua materna','Lee diversos tipos de textos escritos en su lengua materna','Escribe diversos tipos de textos en su lengua materna'],
- 'Arte y Cultura':['Aprecia de manera crítica manifestaciones artístico-culturales','Crea proyectos desde los lenguajes artísticos'],
- 'Inglés':['Se comunica oralmente en inglés como lengua extranjera','Lee diversos tipos de textos escritos en inglés como lengua extranjera','Escribe diversos tipos de textos en inglés como lengua extranjera'],
- 'Matemática':['Resuelve problemas de cantidad','Resuelve problemas de regularidad, equivalencia y cambio','Resuelve problemas de forma, movimiento y localización','Resuelve problemas de gestión de datos e incertidumbre'],
- 'Ciencia y Tecnología':['Indaga mediante métodos científicos para construir conocimientos','Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo','Diseña y construye soluciones tecnológicas para resolver problemas de su entorno'],
- 'Educación Religiosa':['Construye su identidad como persona humana, amada por Dios, digna, libre y trascendente, comprendiendo la doctrina de su propia religión, abierto al diálogo con las que le son cercanas','Asume la experiencia del encuentro personal y comunitario con Dios en su proyecto de vida en coherencia con su creencia religiosa'],
- 'Competencias transversales':['Se desenvuelve en los entornos virtuales generados por las TIC','Gestiona su aprendizaje de manera autónoma']
+  'Desarrollo Personal, Ciudadanía y Cívica': ['Construye su identidad','Convive y participa democráticamente en la búsqueda del bien común'],
+  'Ciencias Sociales': ['Construye interpretaciones históricas','Gestiona responsablemente el espacio y el ambiente','Gestiona responsablemente los recursos económicos'],
+  'Educación para el Trabajo': ['Gestiona proyectos de emprendimiento económico o social'],
+  'Educación Física': ['Se desenvuelve de manera autónoma a través de su motricidad','Asume una vida saludable','Interactúa a través de sus habilidades sociomotrices'],
+  'Comunicación': ['Se comunica oralmente en su lengua materna','Lee diversos tipos de textos escritos en su lengua materna','Escribe diversos tipos de textos en su lengua materna'],
+  'Arte y Cultura': ['Aprecia de manera crítica manifestaciones artístico-culturales','Crea proyectos desde los lenguajes artísticos'],
+  'Inglés': ['Se comunica oralmente en inglés como lengua extranjera','Lee diversos tipos de textos escritos en inglés como lengua extranjera','Escribe diversos tipos de textos en inglés como lengua extranjera'],
+  'Matemática': ['Resuelve problemas de cantidad','Resuelve problemas de regularidad, equivalencia y cambio','Resuelve problemas de forma, movimiento y localización','Resuelve problemas de gestión de datos e incertidumbre'],
+  'Ciencia y Tecnología': ['Indaga mediante métodos científicos para construir conocimientos','Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo','Diseña y construye soluciones tecnológicas para resolver problemas de su entorno'],
+  'Educación Religiosa': ['Construye su identidad como persona humana, amada por Dios, digna, libre y trascendente, comprendiendo la doctrina de su propia religión, abierto al diálogo con las que le son cercanas','Asume la experiencia del encuentro personal y comunitario con Dios en su proyecto de vida en coherencia con su creencia religiosa'],
+  'Competencias transversales': ['Se desenvuelve en los entornos virtuales generados por las TIC','Gestiona su aprendizaje de manera autónoma']
 };
-const LOGROS=['AD','A','B','C'];
-let competenciasDB=[], horarioFiltro={g:3,s:'A'}, boletaFiltro={g:3,s:'A',id:'',bim:1};
-function inicializarCompetencias(){
- estudiantesDB.forEach((e,i)=>Object.entries(AREAS).forEach(([area,competencias],a)=>competencias.forEach((competencia,c)=>{
-   // Solo el primer bimestre tiene datos ficticios; los restantes están por evaluar.
-   competenciasDB.push({estudianteId:e.id,area,competencia,bimestre:1,nivel:LOGROS[(i+a+c)%4],conclusion:(i+a+c)%4===3?'Requiere acompañamiento y práctica guiada para desarrollar esta competencia.':''});
- })));
-}
-function hijosSesion(){return (sesion.hijos||[sesion.estId]).map(estPorId).filter(Boolean);}
-function selectorHijos(){return h('div',{class:'card',style:'margin-bottom:16px'},h('strong',{text:'Mis hijos · Selecciona al estudiante'}),h('div',{class:'child-tabs',style:'margin-top:10px'},hijosSesion().map(e=>h('button',{class:'btn sec',type:'button','aria-pressed':String(e.id===sesion.estId),onclick:()=>cambiarSeleccion(()=>sesion.estId=e.id),text:nombreEst(e)+' · '+e.grado+'.º '+e.seccion}))));}
-const DIAS=['Lunes','Martes','Miércoles','Jueves','Viernes'];
-const BLOQUES=[['14:00','14:45'],['14:45','15:30'],['15:30','16:15'],['16:15','16:45'],['16:45','17:30'],['17:30','18:15'],['18:15','19:00'],['19:00','19:45']];
-const PLAN=[['Comunicación','Matemática','Ciencia y Tecnología','Inglés','Matemática'],['Comunicación','Matemática','Ciencia y Tecnología','Inglés','Matemática'],['Educación Física','Comunicación','Ciencias Sociales','Arte y Cultura','Ciencia y Tecnología'],['Recreo','Recreo','Recreo','Recreo','Recreo'],['Educación Física','Comunicación','Ciencias Sociales','Arte y Cultura','Ciencia y Tecnología'],['Desarrollo Personal, Ciudadanía y Cívica','Educación para el Trabajo','Educación Religiosa','Matemática','Comunicación'],['Desarrollo Personal, Ciudadanía y Cívica','Educación para el Trabajo','Educación Religiosa','Ciencias Sociales','Inglés'],['Tutoría','Ciencia y Tecnología','Matemática','Comunicación','Tutoría']];
-const COLORES={'Comunicación':'#fbcfe8','Matemática':'#dbeafe','Ciencia y Tecnología':'#d9f99d','Inglés':'#ddd6fe','Educación Física':'#a5f3fc','Ciencias Sociales':'#fed7aa','Arte y Cultura':'#fef3c7','Educación para el Trabajo':'#ccfbf1','Educación Religiosa':'#f5d0fe','Desarrollo Personal, Ciudadanía y Cívica':'#fecdd3','Tutoría':'#e2e8f0'};
-function horarioAula(g,seccion){const offset=(g-1+SECS.indexOf(seccion))%5;return PLAN.map((fila,i)=>[BLOQUES[i].join(' – '),...DIAS.map((_,d)=>fila[(d+offset)%5])]);}
-function datosHorarioActual(){if(sesion.rol==='APODERADO'){const e=estPorId(sesion.estId);return {g:e.grado,s:e.seccion,e};}return {...horarioFiltro};}
-function renderHorarios(){const m=$('#main');if(sesion.rol==='APODERADO')m.append(selectorHijos());else m.append(h('div',{class:'fil'},campo('hg','Grado',sel('hg',[1,2,3,4,5].map(g=>[g,GR(g)]),horarioFiltro.g,v=>{horarioFiltro.g=+v;pintar();})),campo('hs','Sección',sel('hs',SECS.map(s=>[s,s]),horarioFiltro.s,v=>{horarioFiltro.s=v;pintar();}))));
- const {g,s,e}=datosHorarioActual();m.append(h('div',{class:'report-head'},h('h2',{text:'HORARIO ESCOLAR · '+GR(g)+' «'+s+'»'}),h('p',{text:'I.E. N.° 86002 “Jorge Basadre Grohmann” · Turno tarde · '+new Date().getFullYear()}),e?h('strong',{text:nombreEst(e)}):null),h('p',{class:'legend',text:'Horario referencial generado por grado y sección. Inicio: 2:00 p. m. · Clases de 45 minutos · Recreo de 4:15 a 4:45 p. m.'}));
- const t=tabla(['Hora',...DIAS],horarioAula(g,s).map((fila,i)=>fila.map((v,k)=>k===0?v:h('div',{style:'padding:8px;border-radius:6px;background:'+(COLORES[v]||'#f1f5f9'),text:v}))));t.classList.add('schedule-wrap');t.querySelector('table').classList.add('schedule');m.append(t,h('p',{class:'legend',text:'Usa «Descargar PDF» para guardar el horario del aula o del hijo seleccionado.'}));
-}
-function reporteHorario(){const {g,s,e}=datosHorarioActual();return {tit:'Horario escolar '+g+'.º '+s,sub:(e?nombreEst(e)+' · ':'')+'Secundaria · Turno tarde · Horario referencial '+new Date().getFullYear(),cab:['Hora',...DIAS],filas:horarioAula(g,s)};}
-function botonesAsistencia(e){return h('div',{class:'attendance','aria-label':'Asistencia de '+nombreEst(e)},['Presente','Tardanza','Ausente'].map((estado,i)=>h('button',{type:'button',class:['present','late','absent'][i],'aria-pressed':String(B.d[e.id]===estado),'aria-label':estado+' · '+nombreEst(e),onclick:ev=>{B.d[e.id]=estado;B.sucio=true;const grupo=ev.currentTarget.parentElement;grupo.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===ev.currentTarget));},text:['✓ Presente','◷ Tardanza','✕ Ausente'][i]})));}
-function estudianteBoleta(){if(sesion.rol==='APODERADO')return estPorId(sesion.estId);let lista=aulaDe(boletaFiltro.g,boletaFiltro.s);if(sesion.rol==='DOCENTE')lista=lista.filter(e=>(sesion.aulas||[]).includes(e.grado+e.seccion));return lista.find(e=>e.id===boletaFiltro.id)||lista[0];}
-function registroCompetencia(e,area,competencia,bimestre){return competenciasDB.find(n=>n.estudianteId===e.id&&n.area===area&&n.competencia===competencia&&n.bimestre===bimestre);}
-function renderBoleta(){const m=$('#main'),ap=sesion.rol==='APODERADO';if(ap)m.append(selectorHijos());else{
- const aulas=sesion.rol==='DOCENTE'?sesion.aulas:[1,2,3,4,5].flatMap(g=>SECS.map(s=>g+s));if(!aulas.includes(boletaFiltro.g+boletaFiltro.s)){boletaFiltro.g=+aulas[0][0];boletaFiltro.s=aulas[0].slice(1);}
- const lista=aulaDe(boletaFiltro.g,boletaFiltro.s);m.append(h('div',{class:'fil'},campo('baula','Grado y sección',sel('baula',aulas.map(a=>[a,a[0]+'.º '+a.slice(1)]),boletaFiltro.g+boletaFiltro.s,v=>cambiarSeleccion(()=>{boletaFiltro.g=+v[0];boletaFiltro.s=v.slice(1);boletaFiltro.id='';}))),campo('best','Estudiante',sel('best',lista.map(e=>[e.id,nombreEst(e)]),estudianteBoleta()?.id||'',v=>cambiarSeleccion(()=>boletaFiltro.id=v)))));
- }
- const e=estudianteBoleta();if(!e){m.append(vacio('No hay estudiantes en esta aula.'));return;}
- m.append(h('div',{class:'fil'},campo('bbim','Conclusión descriptiva del bimestre',sel('bbim',[1,2,3,4].map(b=>[b,b+'.º bimestre']),boletaFiltro.bim,v=>cambiarSeleccion(()=>boletaFiltro.bim=+v))),ap?null:h('button',{class:'btn',type:'button',text:'Guardar boleta',onclick:guardarBoleta})),h('div',{class:'report-head'},h('h2',{text:'INFORME DE PROGRESO DEL ESTUDIANTE · '+new Date().getFullYear()}),h('p',{text:'I.E. N.° 86002 “Jorge Basadre Grohmann” · Secundaria'})),h('div',{class:'report-meta'},h('strong',{text:nombreEst(e)}),h('span',{text:'DNI: '+e.dni}),h('span',{text:GR(e.grado)+' · Sección '+e.seccion})),h('p',{class:'legend',text:'AD: logro destacado · A: logro esperado · B: en proceso · C: en inicio · —: sin evaluar. No se promedian niveles literales. Datos ficticios; formato referencial, sin validación oficial.'}));
- const clave='boleta|'+e.id+'|'+boletaFiltro.bim;if(B.clave!==clave)B={clave,d:{},sucio:false,inv:new Set()};
- const filas=[];Object.entries(AREAS).forEach(([area,competencias])=>competencias.forEach((competencia,c)=>{const key=area+'|'+c;
- if(!B.d[key])B.d[key]={niveles:[1,2,3,4].map(b=>registroCompetencia(e,area,competencia,b)?.nivel||''),conclusion:registroCompetencia(e,area,competencia,boletaFiltro.bim)?.conclusion||''};const draft=B.d[key];
- filas.push([c===0?h('strong',{text:area}):'',competencia,...[1,2,3,4].map(b=>ap?badge(draft.niveles[b-1]||'—',draft.niveles[b-1]==='C'?'bad':draft.niveles[b-1]==='B'?'warn':'azul'):h('select',{'aria-label':area+' · '+competencia+' · '+b+'.º bimestre',class:'level level-'+draft.niveles[b-1],onchange:ev=>{draft.niveles[b-1]=ev.target.value;B.sucio=true;ev.target.className='level level-'+ev.target.value;}},['',...LOGROS].map(n=>h('option',{value:n,selected:n===draft.niveles[b-1],text:n||'—'})))),ap?(draft.conclusion||'—'):h('textarea',{rows:3,'aria-label':'Conclusión de '+competencia,placeholder:'Describe el progreso y las recomendaciones',oninput:ev=>{draft.conclusion=ev.target.value;B.sucio=true;}},draft.conclusion)]);
- }));const t=tabla(['Área curricular','Competencia','I bim.','II bim.','III bim.','IV bim.','Conclusión · '+boletaFiltro.bim+'.º bim.'],filas);t.classList.add('report');t.querySelectorAll('tbody tr').forEach(tr=>{tr.children[0].classList.add('area');tr.children[1].classList.add('competence');});m.append(t,h('p',{class:'legend',text:'Los cambios se conservan durante esta demostración y se pierden al recargar. El PDF usa únicamente la boleta guardada.'}));
-}
-function guardarBoleta(){if(sesion.rol==='APODERADO'||!puedeAcceder('calificaciones'))return;const e=estudianteBoleta();Object.entries(AREAS).forEach(([area,cs])=>cs.forEach((competencia,c)=>{const draft=B.d[area+'|'+c];[1,2,3,4].forEach(b=>{let r=registroCompetencia(e,area,competencia,b);if(!r){r={estudianteId:e.id,area,competencia,bimestre:b,nivel:'',conclusion:''};competenciasDB.push(r);}r.nivel=draft.niveles[b-1];if(b===boletaFiltro.bim)r.conclusion=draft.conclusion;});}));B.sucio=false;showToast('Boleta por competencias guardada en la demostración.');}
-function reporteBoleta(){if(B.sucio){showToast('Guarda la boleta antes de descargar el PDF.','info');return null;}const e=estudianteBoleta();if(!e)return null;return {tit:'Informe de progreso del estudiante',sub:nombreEst(e)+' · DNI '+e.dni+' · '+GR(e.grado)+' '+e.seccion+' · Conclusiones del '+boletaFiltro.bim+'.º bimestre',cab:['Área curricular','Competencia','I','II','III','IV','Conclusión descriptiva'],filas:Object.entries(AREAS).flatMap(([area,cs])=>cs.map(competencia=>[area,competencia,...[1,2,3,4].map(b=>registroCompetencia(e,area,competencia,b)?.nivel||'—'),registroCompetencia(e,area,competencia,boletaFiltro.bim)?.conclusion||'—']))};}
+const LOGROS = ['AD','A','B','C'];
+let competenciasDB = [], horarioFiltro = { g: 3, s: 'A' }, boletaFiltro = { g: 3, s: 'A', id: '', bim: 1 };
 
-/* ---------- Eventos (una sola vez: sin listeners duplicados) ---------- */
-$('#fLogin').addEventListener('submit', e => { e.preventDefault(); const s = $('#rolSel'); if (!s.value) { $('#rolErr').textContent = 'Selecciona un rol para continuar.'; s.classList.add('inv'); s.focus(); return; } s.classList.remove('inv'); iniciarSesion(s.value); });
-$('#btnSalir').addEventListener('click', cerrarSesion);
-document.querySelectorAll('.sobre').forEach(b => b.addEventListener('click', sobreInstitucion));
-$('#btnPdf').addEventListener('click', descargarPDF);
-$('#nav').addEventListener('click', e => { const b = e.target.closest('.nav'); if (b) navegarA(b.dataset.mod); }); // delegación
-$('#busq').addEventListener('input', () => { pag = 1; vista === 'matriculas' ? pintarTabla() : pintar(); });
-$('#menuBtn').addEventListener('click', () => { const ab = $('#side').classList.toggle('open'); $('#ov').classList.toggle('show', ab); $('#menuBtn').setAttribute('aria-expanded', ab); });
-$('#ov').addEventListener('click', cerrarMenu);
-$('#bell').addEventListener('click', () => { const p = $('#panelC'); p.hidden = !p.hidden; $('#bell').setAttribute('aria-expanded', !p.hidden); if (!p.hidden) pintarPanel(); });
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { if ($('#modal')) cerrarModal(); else if (!$('#panelC').hidden) { cerrarPanel(); $('#bell').focus(); } else cerrarMenu(); }
-  if (e.key === 'Tab' && $('#modal')) { const f = [...$('#modal').querySelectorAll('button,select,input,textarea,a[href]')].filter(x => !x.disabled); if (!f.length) return; // trampa de foco
-    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } }
+function inicializarCompetencias() {
+  estudiantesDB.forEach((e, i) => Object.entries(AREAS).forEach(([area, competencias], a) => competencias.forEach((competencia, c) => {
+    competenciasDB.push({
+      estudianteId: e.id, area, competencia, bimestre: 1,
+      nivel: LOGROS[(i + a + c) % 4],
+      conclusion: (i + a + c) % 4 === 3 ? 'Requiere acompañamiento y práctica guiada para desarrollar esta competencia.' : ''
+    });
+  })));
+}
+
+function hijosSesion() { return (sesion.hijos || [sesion.estId]).map(estPorId).filter(Boolean); }
+function selectorHijos() {
+  return h('div', { class: 'card border-0 shadow-sm p-3 mb-3' },
+    h('strong', { class: 'small text-muted text-uppercase', text: 'Mis hijos vinculados · Selecciona al estudiante' }),
+    h('div', { class: 'child-tabs mt-2' }, hijosSesion().map(e =>
+      h('button', { class: 'btn btn-sm btn-outline-primary', type: 'button', 'aria-pressed': String(e.id === sesion.estId), onclick: () => cambiarSeleccion(() => sesion.estId = e.id), text: nombreEst(e) + ' · ' + e.grado + '.º ' + e.seccion })
+    ))
+  );
+}
+
+const DIAS = ['Lunes','Martes','Miércoles','Jueves','Viernes'];
+const BLOQUES = [['14:00','14:45'],['14:45','15:30'],['15:30','16:15'],['16:15','16:45'],['16:45','17:30'],['17:30','18:15'],['18:15','19:00'],['19:00','19:45']];
+const PLAN = [
+  ['Comunicación','Matemática','Ciencia y Tecnología','Inglés','Matemática'],
+  ['Comunicación','Matemática','Ciencia y Tecnología','Inglés','Matemática'],
+  ['Educación Física','Comunicación','Ciencias Sociales','Arte y Cultura','Ciencia y Tecnología'],
+  ['Recreo','Recreo','Recreo','Recreo','Recreo'],
+  ['Educación Física','Comunicación','Ciencias Sociales','Arte y Cultura','Ciencia y Tecnología'],
+  ['Desarrollo Personal, Ciudadanía y Cívica','Educación para el Trabajo','Educación Religiosa','Matemática','Comunicación'],
+  ['Desarrollo Personal, Ciudadanía y Cívica','Educación para el Trabajo','Educación Religiosa','Ciencias Sociales','Inglés'],
+  ['Tutoría','Ciencia y Tecnología','Matemática','Comunicación','Tutoría']
+];
+const COLORES = { 'Comunicación':'#fbcfe8', 'Matemática':'#dbeafe', 'Ciencia y Tecnología':'#d9f99d', 'Inglés':'#ddd6fe', 'Educación Física':'#a5f3fc', 'Ciencias Sociales':'#fed7aa', 'Arte y Cultura':'#fef3c7', 'Educación para el Trabajo':'#ccfbf1', 'Educación Religiosa':'#f5d0fe', 'Desarrollo Personal, Ciudadanía y Cívica':'#fecdd3', 'Tutoría':'#e2e8f0' };
+
+function horarioAula(g, seccion) { const offset = (g - 1 + SECS.indexOf(seccion)) % 5; return PLAN.map((fila, i) => [BLOQUES[i].join(' – '), ...DIAS.map((_, d) => fila[(d + offset) % 5])]); }
+function datosHorarioActual() { if (sesion.rol === 'APODERADO') { const e = estPorId(sesion.estId); return { g: e.grado, s: e.seccion, e }; } return { ...horarioFiltro }; }
+
+function renderHorarios() {
+  const m = $('#main');
+  if (sesion.rol === 'APODERADO') m.append(selectorHijos());
+  else m.append(h('div', { class: 'card border-0 shadow-sm p-3 mb-3 d-flex flex-row flex-wrap gap-3' },
+    campo('hg', 'Grado', sel('hg', [1,2,3,4,5].map(g => [g, GR(g)]), horarioFiltro.g, v => { horarioFiltro.g = +v; pintar(); })),
+    campo('hs', 'Sección', sel('hs', SECS.map(s => [s, s]), horarioFiltro.s, v => { horarioFiltro.s = v; pintar(); }))
+  ));
+
+  const { g, s, e } = datosHorarioActual();
+  m.append(
+    h('div', { class: 'report-head' },
+      h('h2', { class: 'h5 fw-bold mb-1', text: 'HORARIO ESCOLAR · ' + GR(g) + ' «' + s + '»' }),
+      h('p', { class: 'small text-muted mb-0', text: 'I.E. N.° 86002 “Jorge Basadre Grohmann” · Turno tarde · ' + new Date().getFullYear() }),
+      e ? h('span', { class: 'badge text-bg-primary mt-1', text: nombreEst(e) }) : null
+    ),
+    h('p', { class: 'legend', text: 'Inicio: 2:00 p. m. · Clases de 45 minutos · Recreo de 4:15 a 4:45 p. m.' })
+  );
+
+  const t = tabla(['Hora', ...DIAS], horarioAula(g, s).map(fila => fila.map((v, k) => k === 0 ? v : h('div', { class: 'p-2 rounded-2 fw-semibold', style: 'background:' + (COLORES[v] || '#f1f5f9'), text: v }))));
+  t.classList.add('schedule-wrap');
+  t.querySelector('table').classList.add('schedule');
+  m.append(t);
+}
+function reporteHorario() { const { g, s, e } = datosHorarioActual(); return { tit: 'Horario escolar ' + g + '.º ' + s, sub: (e ? nombreEst(e) + ' · ' : '') + 'Secundaria · Turno tarde · ' + new Date().getFullYear(), cab: ['Hora', ...DIAS], filas: horarioAula(g, s) }; }
+
+function botonesAsistencia(e) {
+  return h('div', { class: 'attendance', 'aria-label': 'Asistencia de ' + nombreEst(e) },
+    ['Presente','Tardanza','Ausente'].map((estado, i) => h('button', {
+      type: 'button',
+      class: ['present','late','absent'][i],
+      'aria-pressed': String(B.d[e.id] === estado),
+      'aria-label': estado + ' · ' + nombreEst(e),
+      onclick: ev => {
+        B.d[e.id] = estado;
+        B.sucio = true;
+        const grupo = ev.currentTarget.parentElement;
+        grupo.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === ev.currentTarget));
+      },
+      text: ['✓ Presente','◷ Tardanza','✕ Ausente'][i]
+    }))
+  );
+}
+
+function estudianteBoleta() {
+  if (sesion.rol === 'APODERADO') return estPorId(sesion.estId);
+  let lista = aulaDe(boletaFiltro.g, boletaFiltro.s);
+  if (sesion.rol === 'DOCENTE') lista = lista.filter(e => (sesion.aulas || []).includes(e.grado + e.seccion));
+  return lista.find(e => e.id === boletaFiltro.id) || lista[0];
+}
+function registroCompetencia(e, area, competencia, bimestre) {
+  return competenciasDB.find(n => n.estudianteId === e.id && n.area === area && n.competencia === competencia && n.bimestre === bimestre);
+}
+
+function renderBoleta() {
+  const m = $('#main'), ap = sesion.rol === 'APODERADO';
+  if (ap) m.append(selectorHijos());
+  else {
+    const aulas = sesion.rol === 'DOCENTE' ? sesion.aulas : [1,2,3,4,5].flatMap(g => SECS.map(s => g + s));
+    if (!aulas.includes(boletaFiltro.g + boletaFiltro.s)) { boletaFiltro.g = +aulas[0][0]; boletaFiltro.s = aulas[0].slice(1); }
+    const lista = aulaDe(boletaFiltro.g, boletaFiltro.s);
+    m.append(h('div', { class: 'card border-0 shadow-sm p-3 mb-3 d-flex flex-row flex-wrap gap-3' },
+      campo('baula', 'Grado y sección', sel('baula', aulas.map(a => [a, a[0] + '.º ' + a.slice(1)]), boletaFiltro.g + boletaFiltro.s, v => cambiarSeleccion(() => { boletaFiltro.g = +v[0]; boletaFiltro.s = v.slice(1); boletaFiltro.id = ''; }))),
+      campo('best', 'Estudiante', sel('best', lista.map(e => [e.id, nombreEst(e)]), estudianteBoleta()?.id || '', v => cambiarSeleccion(() => boletaFiltro.id = v)))
+    ));
+  }
+
+  const e = estudianteBoleta();
+  if (!e) { m.append(vacio('No hay estudiantes en esta aula.')); return; }
+
+  m.append(
+    h('div', { class: 'd-flex flex-wrap gap-3 align-items-end mb-3' },
+      campo('bbim', 'Conclusión descriptiva del bimestre', sel('bbim', [1,2,3,4].map(b => [b, b + '.º bimestre']), boletaFiltro.bim, v => cambiarSeleccion(() => boletaFiltro.bim = +v))),
+      ap ? null : h('button', { class: 'btn btn-inst btn-sm ms-auto', type: 'button', onclick: guardarBoleta }, h('i', { class: 'bi bi-save me-1' }), 'Guardar boleta')
+    ),
+    h('div', { class: 'report-head' },
+      h('h2', { class: 'h5 fw-bold mb-1', text: 'INFORME DE PROGRESO DEL ESTUDIANTE · ' + new Date().getFullYear() }),
+      h('p', { class: 'small text-muted mb-0', text: 'I.E. N.° 86002 “Jorge Basadre Grohmann” · Secundaria' })
+    ),
+    h('div', { class: 'report-meta' },
+      h('strong', { text: nombreEst(e) }),
+      h('span', { text: 'DNI: ' + e.dni }),
+      h('span', { text: GR(e.grado) + ' · Sección «' + e.seccion + '»' })
+    ),
+    h('p', { class: 'legend', text: 'AD: logro destacado · A: logro esperado · B: en proceso · C: en inicio · —: sin evaluar.' })
+  );
+
+  const clave = 'boleta|' + e.id + '|' + boletaFiltro.bim;
+  if (B.clave !== clave) B = { clave, d: {}, sucio: false, inv: new Set() };
+
+  const filas = [];
+  Object.entries(AREAS).forEach(([area, competencias]) => competencias.forEach((competencia, c) => {
+    const key = area + '|' + c;
+    if (!B.d[key]) {
+      B.d[key] = {
+        niveles: [1,2,3,4].map(b => registroCompetencia(e, area, competencia, b)?.nivel || ''),
+        conclusion: registroCompetencia(e, area, competencia, boletaFiltro.bim)?.conclusion || ''
+      };
+    }
+    const draft = B.d[key];
+    filas.push([
+      c === 0 ? h('strong', { text: area }) : '',
+      competencia,
+      ...[1,2,3,4].map(b => ap
+        ? badge(draft.niveles[b - 1] || '—', draft.niveles[b - 1] === 'C' ? 'bad' : draft.niveles[b - 1] === 'B' ? 'warn' : 'ok')
+        : h('select', {
+            'aria-label': area + ' · ' + competencia + ' · ' + b + '.º bimestre',
+            class: 'form-select form-select-sm level level-' + draft.niveles[b - 1],
+            onchange: ev => { draft.niveles[b - 1] = ev.target.value; B.sucio = true; ev.target.className = 'form-select form-select-sm level level-' + ev.target.value; }
+          }, ['',...LOGROS].map(n => h('option', { value: n, selected: n === draft.niveles[b - 1], text: n || '—' })))
+      ),
+      ap ? (draft.conclusion || '—') : h('textarea', {
+        class: 'form-control form-control-sm',
+        rows: 2,
+        'aria-label': 'Conclusión de ' + competencia,
+        placeholder: 'Describe el progreso y recomendaciones...',
+        oninput: ev => { draft.conclusion = ev.target.value; B.sucio = true; }
+      }, draft.conclusion)
+    ]);
+  }));
+
+  const t = tabla(['Área curricular','Competencia','I bim.','II bim.','III bim.','IV bim.','Conclusión · ' + boletaFiltro.bim + '.º bim.'], filas);
+  t.classList.add('report');
+  t.querySelectorAll('tbody tr').forEach(tr => {
+    tr.children[0].classList.add('area');
+    tr.children[1].classList.add('competence');
+  });
+  m.append(t);
+}
+
+function guardarBoleta() {
+  if (sesion.rol === 'APODERADO' || !puedeAcceder('calificaciones')) return;
+  const e = estudianteBoleta();
+  Object.entries(AREAS).forEach(([area, cs]) => cs.forEach((competencia, c) => {
+    const draft = B.d[area + '|' + c];
+    [1,2,3,4].forEach(b => {
+      let r = registroCompetencia(e, area, competencia, b);
+      if (!r) { r = { estudianteId: e.id, area, competencia, bimestre: b, nivel: '', conclusion: '' }; competenciasDB.push(r); }
+      r.nivel = draft.niveles[b - 1];
+      if (b === boletaFiltro.bim) r.conclusion = draft.conclusion;
+    });
+  }));
+  B.sucio = false;
+  showToast('Boleta por competencias guardada en la demostración.', 'ok');
+}
+
+function reporteBoleta() {
+  if (B.sucio) { showToast('Guarda la boleta antes de descargar el PDF.', 'info'); return null; }
+  const e = estudianteBoleta();
+  if (!e) return null;
+  return {
+    tit: 'Informe de progreso del estudiante',
+    sub: nombreEst(e) + ' · DNI ' + e.dni + ' · ' + GR(e.grado) + ' ' + e.seccion + ' · Conclusiones del ' + boletaFiltro.bim + '.º bimestre',
+    cab: ['Área curricular','Competencia','I','II','III','IV','Conclusión descriptiva'],
+    filas: Object.entries(AREAS).flatMap(([area, cs]) => cs.map(competencia => [
+      area, competencia,
+      ...[1,2,3,4].map(b => registroCompetencia(e, area, competencia, b)?.nivel || '—'),
+      registroCompetencia(e, area, competencia, boletaFiltro.bim)?.conclusion || '—'
+    ]))
+  };
+}
+
+/* ---------- Eventos principales ---------- */
+$('#rolSel').addEventListener('change', e => {
+  const presets = {
+    ADMINISTRATIVO: ['41258963', 'demo1234'],
+    DOCENTE: ['43891024', 'docente2026'],
+    APODERADO: ['40192837', 'familia2026']
+  };
+  if (presets[e.target.value]) {
+    $('#loginUser').value = presets[e.target.value][0];
+    $('#loginPass').value = presets[e.target.value][1];
+    $('#rolErr').textContent = '';
+    e.target.classList.remove('is-invalid');
+  }
 });
 
-function cargarLogo() { // reemplaza el símbolo solo si la imagen cargó; si falla, el libro SVG se queda
-  if (!LOGO_URL) return;
-  document.querySelectorAll('.simb').forEach(sv => { const im = new Image(); im.className = 'logo-img'; im.alt = 'Logo institucional';
-    im.addEventListener('load', () => sv.replaceWith(im.cloneNode())); im.src = LOGO_URL; });
+$('#togglePass').addEventListener('click', () => {
+  const inp = $('#loginPass');
+  const isPass = inp.type === 'password';
+  inp.type = isPass ? 'text' : 'password';
+  $('#togglePass i').className = isPass ? 'bi bi-eye-slash' : 'bi bi-eye';
+});
+
+$('#fLogin').addEventListener('submit', e => {
+  e.preventDefault();
+  const s = $('#rolSel');
+  if (!s.value) {
+    $('#rolErr').textContent = 'Selecciona un rol para continuar.';
+    s.classList.add('is-invalid');
+    s.focus();
+    return;
+  }
+  s.classList.remove('is-invalid');
+  iniciarSesion(s.value, '');
+});
+
+$('#btnSalir').addEventListener('click', cerrarSesion);
+$('#btnNuevaMat').addEventListener('click', abrirModalNuevaMatricula);
+document.querySelectorAll('.sobre').forEach(b => b.addEventListener('click', sobreInstitucion));
+$('#btnPdf').addEventListener('click', descargarPDF);
+$('#nav').addEventListener('click', e => { const b = e.target.closest('.nav'); if (b) navegarA(b.dataset.mod); });
+$('#busq').addEventListener('input', () => { pag = 1; vista === 'matriculas' ? pintarTabla() : pintar(); });
+$('#menuBtn').addEventListener('click', () => {
+  const ab = $('#side').classList.toggle('open');
+  $('#ov').classList.toggle('show', ab);
+  $('#menuBtn').setAttribute('aria-expanded', ab);
+});
+$('#ov').addEventListener('click', cerrarMenu);
+$('#bell').addEventListener('click', () => {
+  const p = $('#panelC');
+  p.hidden = !p.hidden;
+  $('#bell').setAttribute('aria-expanded', !p.hidden);
+  if (!p.hidden) pintarPanel();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if ($('#modal')) cerrarModal();
+    else if (!$('#panelC').hidden) { cerrarPanel(); $('#bell').focus(); }
+    else cerrarMenu();
+  }
+});
+
+/* Carga de insignia web con fallback automático al SVG */
+function cargarLogosWeb() {
+  document.querySelectorAll('.logo-web').forEach(img => {
+    const fallback = img.nextElementSibling;
+    img.addEventListener('error', () => {
+      img.classList.add('d-none');
+      if (fallback) fallback.classList.remove('d-none');
+    });
+    if (LOGO_URL) img.src = LOGO_URL;
+  });
 }
-cargarLogo();
-generarDatosIniciales(); // una sola vez al cargar
+
+cargarLogosWeb();
+generarDatosIniciales();
 inicializarCompetencias();
 </script>
 </body>
